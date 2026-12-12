@@ -11,6 +11,8 @@ import Pricing from './components/Pricing';
 import Teachers from './components/Teachers';
 import Results from './components/Results';
 import Gallery from './components/Gallery';
+import News from './components/News';
+import Faq from './components/Faq';
 import RegisterForm from './components/RegisterForm';
 import { Contact, FloatingButtons, Footer, TelegramSection } from './components/ContactSections';
 
@@ -45,6 +47,8 @@ export default function App() {
         <Teachers />
         <Results />
         <Gallery />
+        <News />
+        <Faq />
         <RegisterForm prefill={prefill} />
         <TelegramSection />
         <Contact />

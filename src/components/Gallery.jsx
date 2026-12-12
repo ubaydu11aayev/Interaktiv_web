@@ -73,11 +73,10 @@ export default function Gallery() {
   const visible = GALLERY.filter((g) => filter === 'all' || g.category === filter);
 
   return (
-    <section className="section section--alt" id="gallery" data-nav="gallery" aria-labelledby="galleryTitle">
+    <section className="section section--panel" id="gallery" data-nav="gallery" aria-labelledby="galleryTitle">
       <div className="container">
         <SectionHead
           id="galleryTitle"
-          eyebrow="Hayotimizdan lavhalar"
           title={<>Video va <span className="text-brand">rasmlar</span></>}
           subtitle="Darslarimiz, tadbirlarimiz va bitiruvchilarimiz hayotidan qiziqarli lahzalar."
         />

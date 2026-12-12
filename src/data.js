@@ -481,10 +481,10 @@ export const GALLERY = [
     thumb: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=75",
     full:  "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=85",
     alt: "O'quvchilar noutbuklar atrofida birga ishlamoqda" },
-  { type: "image", category: "bitiruvchilar", size: "", title: "2026-yil bitiruvchilari",
-    thumb: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=75",
-    full:  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85",
-    alt: "Bitiruvchilar qalpoqlarini osmonga otmoqda" },
+  { type: "image", category: "darslar",       size: "", title: "Kutubxona va mutolaa zali",
+    thumb: "https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=600&q=75",
+    full:  "https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=1600&q=85",
+    alt: "Katta derazali yorug' kutubxona va o'qish stollari" },
   { type: "image", category: "tadbirlar",     size: "tall", title: "Ochiq eshiklar kuni",
     thumb: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=600&q=75",
     full:  "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1600&q=85",
@@ -509,4 +509,152 @@ export const GALLERY = [
     thumb: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=75",
     full:  "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=85",
     alt: "Universitet binosi oldidagi talabalar" }
+];
+
+/* ---------- 13. Bosh ekran slaydlari (avtomatik almashadi) ---------- */
+export const HERO_SLIDES = [
+  {
+    title: "Bilim Akademiyasi — kelajak uchun ta'lim",
+    text: "Tillar, IT va aniq fanlar bo'yicha natijaga yo'naltirilgan kurslar",
+    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1920&q=80",
+    alt: "Sinfxonada ustoz o'quvchilarga dars o'tmoqda"
+  },
+  {
+    title: "Sifatli ta'lim — muvaffaqiyat kaliti",
+    text: "Kichik guruhlar va har bir o'quvchiga individual yondashuv",
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80",
+    alt: "O'quvchilar noutbuk atrofida birga shug'ullanmoqda"
+  },
+  {
+    title: "Zamonaviy usullar, aniq natija",
+    text: "Interaktiv darslar, mock imtihonlar va doimiy monitoring",
+    image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1920&q=80",
+    alt: "Talabalar katta auditoriyada imtihon yozmoqda"
+  }
+];
+
+/* ---------- 14. Bosh ekrandagi tezkor havolalar ---------- */
+export const QUICK_LINKS = [
+  { icon: "book",     label: "Kurslar",   href: "#courses" },
+  { icon: "users",    label: "Ustozlar",  href: "#teachers" },
+  { icon: "award",    label: "Natijalar", href: "#results" },
+  { icon: "phone",    label: "Bog'lanish", href: "#contact" }
+];
+
+/* ---------- 15. Yangiliklar ----------
+   date: YYYY-MM-DD,  readTime: daqiqa,  likes: yoqtirishlar soni
+   body: "Batafsil" oynasidagi to'liq matn (har element — alohida xatboshi) */
+export const NEWS = [
+  {
+    id: "n1",
+    date: "2026-12-05",
+    title: "IELTS 8.0: o'quvchimiz yangi rekord o'rnatdi",
+    excerpt: "Kurs bitiruvchisi Madina Rahimova IELTS imtihonidan 8.0 ball olib, markazimiz rekordini yangiladi.",
+    body: [
+      "Ingliz tili (IELTS) kursi bitiruvchisi Madina Rahimova imtihondan umumiy 8.0 ball oldi. Speaking bo'limidan esa 8.5 ball to'pladi.",
+      "Madina kursda 6 oy shug'ullangan, har hafta mock imtihonlarda qatnashgan. Hozir u xorijiy universitetlarga hujjat topshirishga tayyorlanmoqda."
+    ],
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+    alt: "O'quvchi daftarga yozmoqda",
+    readTime: 2,
+    likes: 184
+  },
+  {
+    id: "n2",
+    date: "2026-12-01",
+    title: "Qishki intensiv kurslarga qabul boshlandi",
+    excerpt: "Yanvar oyida 4 haftalik intensiv guruhlar: IELTS, matematika va Python. Joylar soni cheklangan.",
+    body: [
+      "Qishki ta'til davrida 4 haftalik intensiv guruhlar ochiladi: IELTS, matematika va Python dasturlash.",
+      "Darslar har kuni 3 soatdan o'tadi. 20-dekabrgacha ro'yxatdan o'tganlarga 10% chegirma beriladi."
+    ],
+    image: "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80",
+    alt: "Stol ustida daftar va kitoblar",
+    readTime: 2,
+    likes: 142
+  },
+  {
+    id: "n3",
+    date: "2026-11-24",
+    title: "Frontend o'quvchilarimiz hakatonda 1-o'rinni egalladi",
+    excerpt: "\"Code Uzbekistan\" yoshlar hakatonida jamoamiz ta'lim platformasi loyihasi bilan g'olib bo'ldi.",
+    body: [
+      "Frontend dasturlash kursining 4 nafar o'quvchisi yoshlar hakatonida 48 soat ichida onlayn ta'lim platformasini yaratdi.",
+      "Hakamlar loyihaning dizayni va foydalanish qulayligini yuqori baholadi. G'oliblar markazimizdan bepul keyingi bosqich kursini sovg'a sifatida oldi."
+    ],
+    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
+    alt: "Jamoa noutbuklar atrofida ishlamoqda",
+    readTime: 3,
+    likes: 211
+  },
+  {
+    id: "n4",
+    date: "2026-11-15",
+    title: "Ochiq eshiklar kuni: 30-noyabr",
+    excerpt: "Sinflarimiz bilan tanishing, ustozlar bilan suhbatlashing va bepul daraja testini topshiring.",
+    body: [
+      "30-noyabr kuni soat 10:00 dan 16:00 gacha markazimizda ochiq eshiklar kuni bo'lib o'tadi.",
+      "Mehmonlar sinflarni ko'rishi, ustozlar bilan suhbatlashishi va ingliz tili hamda matematikadan bepul daraja testini topshirishi mumkin."
+    ],
+    image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80",
+    alt: "Ustoz sinfda o'quvchilar bilan",
+    readTime: 1,
+    likes: 97
+  },
+  {
+    id: "n5",
+    date: "2026-11-08",
+    title: "Abituriyentlar uchun bepul mock-test",
+    excerpt: "Har shanba DTM formatidagi sinov testi: natijalar va tahlil 24 soat ichida Telegram orqali yuboriladi.",
+    body: [
+      "Abituriyentlar uchun har shanba soat 09:00 da DTM formatidagi bepul sinov testi o'tkaziladi.",
+      "Natijalar va xatolar tahlili 24 soat ichida Telegram orqali yuboriladi. Qatnashish uchun oldindan ro'yxatdan o'ting."
+    ],
+    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+    alt: "O'quvchilar sinfda test yechmoqda",
+    readTime: 2,
+    likes: 156
+  },
+  {
+    id: "n6",
+    date: "2026-10-28",
+    title: "Yangi filial: Chilonzorda ochildi",
+    excerpt: "Chilonzor tumanidagi yangi filialimizda 6 ta zamonaviy sinf va kompyuter xonasi bor.",
+    body: [
+      "Chilonzor tumanida markazimizning ikkinchi filiali ochildi. Unda 6 ta zamonaviy sinf, kompyuter xonasi va kutubxona bor.",
+      "Filialda ingliz tili, matematika va IT kurslari bo'yicha guruhlar shakllantirilmoqda."
+    ],
+    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+    alt: "Yorug' va zamonaviy sinfxona",
+    readTime: 1,
+    likes: 123
+  }
+];
+
+/* ---------- 16. Ko'p so'raladigan savollar (FAQ) ---------- */
+export const FAQ = [
+  {
+    q: "Bilim Akademiyasi qanday markaz?",
+    a: "Biz tillar, IT va aniq fanlar bo'yicha kurslar o'tadigan o'quv markazimiz. Darslar kichik guruhlarda, tajribali ustozlar tomonidan, aniq natijaga yo'naltirilgan dastur asosida o'tiladi."
+  },
+  {
+    q: "Markaz qayerda joylashgan?",
+    a: "Toshkent shahri, Yunusobod tumani, Amir Temur ko'chasi, 108-uy. Mo'ljal: Minor metro bekati yonida."
+  },
+  {
+    q: "Guruhlarda nechta o'quvchi bo'ladi?",
+    a: "Har bir guruhda 8–12 nafargacha o'quvchi bo'ladi. Bu ustozga har bir o'quvchiga yetarli e'tibor berish imkonini beradi. Individual darslar ham mavjud."
+  },
+  {
+    q: "Kursga qanday yozilish mumkin?",
+    a: "Saytdagi ro'yxatdan o'tish formasini to'ldiring yoki bizga qo'ng'iroq qiling. Administratorimiz siz bilan bog'lanib, daraja testi va bepul sinov darsi vaqtini belgilaydi."
+  },
+  {
+    q: "Birinchi dars haqiqatan bepulmi?",
+    a: "Ha. Birinchi sinov darsi mutlaqo bepul. Unda ustoz va dars uslubi bilan tanishasiz, keyin kursni davom ettirish yoki yo'qligini o'zingiz hal qilasiz."
+  },
+  {
+    q: "To'lovni qanday amalga oshirish mumkin?",
+    a: "Naqd pul, plastik karta, Click yoki Payme orqali. Butun kurs uchun bir martada to'lasangiz, oylik narxdan chegirma beriladi."
+  }
 ];

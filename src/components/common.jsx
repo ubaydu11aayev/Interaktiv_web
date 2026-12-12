@@ -33,7 +33,7 @@ export function Reveal({ as: Tag = 'div', className, delay = 0, style, children,
 export function SectionHead({ eyebrow, title, subtitle, id }) {
   return (
     <Reveal className="section-head">
-      <span className="eyebrow">{eyebrow}</span>
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       <h2 className="section-title" id={id}>{title}</h2>
       {subtitle && <p className="section-subtitle">{subtitle}</p>}
     </Reveal>

@@ -90,11 +90,10 @@ function Testimonials() {
 
 export default function Results() {
   return (
-    <section className="section" id="results" data-nav="results" aria-labelledby="resultsTitle">
+    <section className="section section--panel" id="results" data-nav="results" aria-labelledby="resultsTitle">
       <div className="container">
         <SectionHead
           id="resultsTitle"
-          eyebrow="Muvaffaqiyat tarixi"
           title={<>O'quvchilarimiz <span className="text-brand">natijalari</span></>}
           subtitle="Raqamlar o'zi gapiradi: har yili yuzlab o'quvchilarimiz o'z maqsadiga erishadi."
         />

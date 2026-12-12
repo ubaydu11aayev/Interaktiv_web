@@ -38,11 +38,10 @@ export default function Courses({ onOpenCourse }) {
   const visible = COURSES.filter((c) => filter === 'all' || c.category === filter);
 
   return (
-    <section className="section section--alt" id="courses" data-nav="courses" aria-labelledby="coursesTitle">
+    <section className="section section--panel" id="courses" data-nav="courses" aria-labelledby="coursesTitle">
       <div className="container">
         <SectionHead
           id="coursesTitle"
-          eyebrow="Yo'nalishlar"
           title={<>Bizning <span className="text-brand">kurslar</span></>}
           subtitle="O'zingizga mos yo'nalishni tanlang va bugunoq o'qishni boshlang."
         />

@@ -2,24 +2,71 @@ import { useEffect, useRef, useState } from 'react';
 import { SITE } from '../data';
 import { useScrollY, useTheme } from '../hooks';
 import { cx } from '../utils';
-import { Icon, IconSlot } from './Icon';
+import { Icon, IconSlot, SocialLinks } from './Icon';
 
-export const NAV_ITEMS = [
+/* Desktopda menyu ikkiga bo'linadi: chap qism — logo — o'ng qism */
+const NAV_LEFT = [
   { id: 'home', label: 'Bosh sahifa' },
   { id: 'courses', label: 'Kurslar' },
   { id: 'pricing', label: 'Narxlar' },
-  { id: 'teachers', label: 'Ustozlar' },
+  { id: 'teachers', label: 'Ustozlar' }
+];
+const NAV_RIGHT = [
   { id: 'results', label: 'Natijalar' },
   { id: 'gallery', label: 'Galereya' },
+  { id: 'news', label: 'Yangiliklar' },
   { id: 'contact', label: 'Aloqa' }
 ];
+export const NAV_ITEMS = [...NAV_LEFT, ...NAV_RIGHT];
 
-export function Logo({ light = false }) {
+/** Brend belgisi: doira ichidagi gerb */
+export function Logo({ light = false, stacked = false, className }) {
   return (
-    <a href="#home" className={cx('logo', light && 'logo--light')} aria-label="Bosh sahifaga qaytish">
+    <a
+      href="#home"
+      className={cx('logo', light && 'logo--light', stacked && 'logo--stacked', className)}
+      aria-label={`${SITE.name} — bosh sahifa`}
+    >
       <IconSlot name="graduation" className="logo__mark" />
       <span className="logo__text">{SITE.name}</span>
     </a>
+  );
+}
+
+/** Eng yuqoridagi ingichka chiziq: telefon, email, ijtimoiy tarmoqlar (faqat desktop) */
+function TopBar() {
+  return (
+    <div className="topbar">
+      <div className="container topbar__inner">
+        <ul className="topbar__info">
+          <li><Icon name="phone" /><a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a></li>
+          <li><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><Icon name="clock" /><span>{SITE.workHours}</span></li>
+        </ul>
+        <div className="topbar__right">
+          <span className="topbar__pill">2026–2027 o'quv yiliga qabul ochiq</span>
+          <div className="topbar__socials"><SocialLinks socials={SITE.socials} owner={SITE.name} /></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NavList({ items, activeSection, className }) {
+  return (
+    <ul className={cx('nav__list', className)}>
+      {items.map((item) => (
+        <li key={item.id}>
+          <a
+            className={cx('nav__link', activeSection === item.id && 'is-active')}
+            href={`#${item.id}`}
+            aria-current={activeSection === item.id ? 'true' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -56,24 +103,15 @@ export default function Header({ activeSection }) {
 
   return (
     <>
+      <TopBar />
       <header className={cx('header', scrolled && 'is-scrolled')}>
         <div className="container header__inner">
-          <Logo />
+          <Logo className="header__logo" />
 
           <nav className={cx('nav', menuOpen && 'is-open')} id="nav" aria-label="Asosiy menyu" ref={navRef} onClick={closeOnLink}>
-            <ul className="nav__list">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.id}>
-                  <a
-                    className={cx('nav__link', activeSection === item.id && 'is-active')}
-                    href={`#${item.id}`}
-                    aria-current={activeSection === item.id ? 'true' : undefined}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <NavList items={NAV_LEFT} activeSection={activeSection} className="nav__list--left" />
+            <Logo stacked light className="nav__logo" />
+            <NavList items={NAV_RIGHT} activeSection={activeSection} className="nav__list--right" />
             <a href="#register" className="btn btn--accent btn--block nav__cta">Ro'yxatdan o'tish</a>
           </nav>
 
@@ -87,7 +125,7 @@ export default function Header({ activeSection }) {
             >
               <span className="icon-slot"><Icon name={isDark ? 'moon' : 'sun'} /></span>
             </button>
-            <a href="#register" className="btn btn--accent header__cta">Ro'yxatdan o'tish</a>
+            <a href="#register" className="btn btn--glass header__cta">Ro'yxatdan o'tish</a>
             <button
               type="button"
               ref={burgerRef}

@@ -71,11 +71,10 @@ export default function Pricing({ onChoosePlan }) {
   };
 
   return (
-    <section className="section" id="pricing" data-nav="pricing" aria-labelledby="pricingTitle">
+    <section className="section section--panel" id="pricing" data-nav="pricing" aria-labelledby="pricingTitle">
       <div className="container">
         <SectionHead
           id="pricingTitle"
-          eyebrow="Narxlar va davomiylik"
           title={<>O'zingizga mos <span className="text-brand">tarifni</span> tanlang</>}
           subtitle={<>Yashirin to'lovlarsiz. To'liq kurs uchun bir martalik to'lovda — <strong>{PRICING_DISCOUNT}%</strong> chegirma.</>}
         />

@@ -56,11 +56,10 @@ const CONTACT_ITEMS = [
 
 export function Contact() {
   return (
-    <section className="section section--alt" id="contact" data-nav="contact" aria-labelledby="contactTitle">
+    <section className="section section--panel" id="contact" data-nav="contact" aria-labelledby="contactTitle">
       <div className="container">
         <SectionHead
           id="contactTitle"
-          eyebrow="Aloqa"
           title={<>Bizga <span className="text-brand">tashrif buyuring</span></>}
           subtitle="Markazimizga keling — sinflarimizni ko'rsatamiz va barcha savollaringizga javob beramiz."
         />
@@ -77,14 +76,24 @@ export function Contact() {
               </li>
             ))}
           </Reveal>
-          <Reveal className="contact__map">
-            <iframe
-              title={`${SITE.name} joylashuvi — Google xarita`}
-              src={SITE.mapEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <Reveal className="map-card">
+            <div className="map-card__head">
+              <h3>Bizning manzil</h3>
+              <p>{SITE.address}</p>
+            </div>
+            <div className="contact__map">
+              <iframe
+                title={`${SITE.name} joylashuvi — Google xarita`}
+                src={SITE.mapEmbed}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+            <p className="map-card__hours">
+              <Icon name="clock" />
+              <span>{SITE.workHours}<br />{SITE.workHoursNote}</span>
+            </p>
           </Reveal>
         </div>
       </div>
@@ -147,7 +156,7 @@ export function FloatingButtons() {
   const showTop = useScrollY() > 600;
   const toTop = () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    document.querySelector('.logo')?.focus({ preventScroll: true });
+    [...document.querySelectorAll('.header .logo')].find((l) => l.offsetParent)?.focus({ preventScroll: true });
   };
   return (
     <>

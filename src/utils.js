@@ -48,3 +48,11 @@ export function formatPhone(d) {
 export function scrollToId(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 }
+
+const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+
+/** "2026-12-05" → "5-dekabr, 2026" */
+export function formatDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d}-${MONTHS[m - 1]}, ${y}`;
+}

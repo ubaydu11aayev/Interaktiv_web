@@ -17,7 +17,7 @@ npm run preview    # yig'ilgan saytni ko'rish
 
 ```
 index.html              — SEO, Open Graph, shriftlar, mavzuni oldindan qo'llash
-public/                 — favicon, videos/hero.mp4 (bosh ekran videosi)
+public/                 — favicon
 src/
   data.js               — BARCHA kontent: kurslar, narxlar, ustozlar, natijalar, galereya
   styles.css            — stillar (ranglar fayl boshidagi :root ichida)

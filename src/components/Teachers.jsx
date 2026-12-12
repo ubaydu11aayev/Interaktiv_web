@@ -52,11 +52,10 @@ export default function Teachers() {
   };
 
   return (
-    <section className="section section--alt" id="teachers" data-nav="teachers" aria-labelledby="teachersTitle">
+    <section className="section section--panel" id="teachers" data-nav="teachers" aria-labelledby="teachersTitle">
       <div className="container">
         <SectionHead
           id="teachersTitle"
-          eyebrow="Jamoamiz"
           title={<>Bizning <span className="text-brand">ustozlar</span></>}
           subtitle="Xalqaro sertifikatlarga ega, o'z ishini sevadigan professional mutaxassislar."
         />

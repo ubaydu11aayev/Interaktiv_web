@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { SITE } from '../data';
 import { useScrollY, useTheme } from '../hooks';
 import { cx } from '../utils';
-import { Icon, IconSlot, SocialLinks } from './Icon';
+import { Icon, SocialLinks } from './Icon';
+import { Logo } from './Brand';
 
 /* Desktopda menyu ikkiga bo'linadi: chap qism — logo — o'ng qism */
 const NAV_LEFT = [
@@ -18,20 +19,6 @@ const NAV_RIGHT = [
   { id: 'contact', label: 'Aloqa' }
 ];
 export const NAV_ITEMS = [...NAV_LEFT, ...NAV_RIGHT];
-
-/** Brend belgisi: doira ichidagi gerb */
-export function Logo({ light = false, stacked = false, className }) {
-  return (
-    <a
-      href="#home"
-      className={cx('logo', light && 'logo--light', stacked && 'logo--stacked', className)}
-      aria-label={`${SITE.name} — bosh sahifa`}
-    >
-      <IconSlot name="graduation" className="logo__mark" />
-      <span className="logo__text">{SITE.name}</span>
-    </a>
-  );
-}
 
 /** Eng yuqoridagi ingichka chiziq: telefon, email, ijtimoiy tarmoqlar (faqat desktop) */
 function TopBar() {
@@ -59,7 +46,7 @@ function NavList({ items, activeSection, className }) {
         <li key={item.id}>
           <a
             className={cx('nav__link', activeSection === item.id && 'is-active')}
-            href={`#${item.id}`}
+            href={`#/${item.id}`}
             aria-current={activeSection === item.id ? 'true' : undefined}
           >
             {item.label}
@@ -110,9 +97,9 @@ export default function Header({ activeSection }) {
 
           <nav className={cx('nav', menuOpen && 'is-open')} id="nav" aria-label="Asosiy menyu" ref={navRef} onClick={closeOnLink}>
             <NavList items={NAV_LEFT} activeSection={activeSection} className="nav__list--left" />
-            <Logo stacked light className="nav__logo" />
+            <Logo stacked className="nav__logo" />
             <NavList items={NAV_RIGHT} activeSection={activeSection} className="nav__list--right" />
-            <a href="#register" className="btn btn--accent btn--block nav__cta">Ro'yxatdan o'tish</a>
+            <a href="#/register" className="btn btn--accent btn--block nav__cta">Ro'yxatdan o'tish</a>
           </nav>
 
           <div className="header__actions">
@@ -125,7 +112,7 @@ export default function Header({ activeSection }) {
             >
               <span className="icon-slot"><Icon name={isDark ? 'moon' : 'sun'} /></span>
             </button>
-            <a href="#register" className="btn btn--glass header__cta">Ro'yxatdan o'tish</a>
+            <a href="#/register" className="btn btn--glass header__cta">Ro'yxatdan o'tish</a>
             <button
               type="button"
               ref={burgerRef}

@@ -1,6 +1,16 @@
-# Bilim Akademiyasi — React versiyasi
+# Interactive Education — o'quv markazi sayti
 
-React 19 va Vite asosida qurilgan. Dizayn va kontent vanilla versiya bilan bir xil (`../index.html`).
+React 19 va Vite asosida qurilgan. Ranglar: oq va ko'k. Har bir bo'lim alohida sahifa:
+
+| Sahifa | Manzil |
+| --- | --- |
+| Bosh sahifa (slayder, afzalliklar, mashhur kurslar, yangiliklar) | `#/home` |
+| Kurslar · Narxlar · Ustozlar · Natijalar | `#/courses` · `#/pricing` · `#/teachers` · `#/results` |
+| Galereya · Yangiliklar | `#/gallery` · `#/news` |
+| Aloqa (xarita, FAQ, Telegram) · Ro'yxatdan o'tish | `#/contact` · `#/register` |
+
+Sahifalar ro'yxati va banner matnlari — `src/App.jsx` dagi `PAGES` ichida.
+Oldingi bordo dizayn `bordo-dizayn` branch'ida saqlangan.
 
 ## Ishga tushirish
 
@@ -17,15 +27,17 @@ npm run preview    # yig'ilgan saytni ko'rish
 
 ```
 index.html              — SEO, Open Graph, shriftlar, mavzuni oldindan qo'llash
-public/                 — favicon
+public/                 — favicon (logotip belgisi)
 src/
+  router.js             — sahifalar almashinuvi (hash: #/courses ...)
   data.js               — BARCHA kontent: kurslar, narxlar, ustozlar, natijalar, galereya
   styles.css            — stillar (ranglar fayl boshidagi :root ichida)
   telegram.js           — Telegram Bot API bilan ishlash
   utils.js              — yordamchi funksiyalar (narx formati, telefon maskasi...)
   hooks/index.js        — useTheme, useDialog, useCountUp, useSwipe, useActiveSection...
   components/           — har bir bo'lim alohida komponent
-  App.jsx               — bo'limlarni yig'adi, modal va forma o'rtasidagi aloqa
+  components/Brand.jsx  — logotip (SVG): ko'k doira + oq belgi
+  App.jsx               — sahifalarni yig'adi, modal va forma o'rtasidagi aloqa
 ```
 
 ## Telegram bot sozlash

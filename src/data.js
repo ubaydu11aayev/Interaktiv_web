@@ -5,13 +5,14 @@
    ========================================================================= */
 
 /* ---------- 1. Markaz haqida umumiy ma'lumot ---------- */
+// ESLATMA: telefon, email, manzil va havolalar — namuna. O'zingiznikiga almashtiring.
 export const SITE = {
-  name: "Bilim Akademiyasi",
+  name: "Interactive Education",
   phone: "+998 71 200-00-00",          // ekranda ko'rinadigan ko'rinish
   phoneRaw: "+998712000000",           // tel: havolasi uchun (bo'sh joysiz)
   phone2: "+998 90 123-45-67",
   phone2Raw: "+998901234567",
-  email: "info@bilimakademiyasi.uz",
+  email: "info@interactiveedu.uz",
   address: "Toshkent sh., Yunusobod tumani, Amir Temur ko'chasi, 108-uy",
   landmark: "Mo'ljal: Minor metro bekati yonida",
   workHours: "Dushanba – Shanba: 08:00 – 20:00",
@@ -19,13 +20,13 @@ export const SITE = {
   // Google Maps: maps.google.com da manzilni toping → "Ulashish" → "Xaritani joylashtirish"
   // yoki quyidagi formatda koordinatani almashtiring.
   mapEmbed: "https://maps.google.com/maps?q=41.3385,69.2850&z=15&output=embed",
-  telegramUser: "bilimakademiyasi_admin", // t.me/<username> — admin bilan yozishma
-  telegramChannel: "bilimakademiyasi",    // t.me/<kanal> — rasmiy kanal
+  telegramUser: "interactive_edu_admin", // t.me/<username> — admin bilan yozishma
+  telegramChannel: "interactive_edu",    // t.me/<kanal> — rasmiy kanal
   socials: {
-    telegram: "https://t.me/bilimakademiyasi",
-    instagram: "https://instagram.com/bilimakademiyasi",
-    youtube: "https://youtube.com/@bilimakademiyasi",
-    facebook: "https://facebook.com/bilimakademiyasi"
+    telegram: "https://t.me/interactive_edu",
+    instagram: "https://instagram.com/interactive_edu",
+    youtube: "https://youtube.com/@interactive_edu",
+    facebook: "https://facebook.com/interactive_edu"
   }
 };
 
@@ -514,7 +515,7 @@ export const GALLERY = [
 /* ---------- 13. Bosh ekran slaydlari (avtomatik almashadi) ---------- */
 export const HERO_SLIDES = [
   {
-    title: "Bilim Akademiyasi — kelajak uchun ta'lim",
+    title: "Kelajak uchun interaktiv ta'lim",
     text: "Tillar, IT va aniq fanlar bo'yicha natijaga yo'naltirilgan kurslar",
     image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1920&q=80",
     alt: "Sinfxonada ustoz o'quvchilarga dars o'tmoqda"
@@ -535,10 +536,10 @@ export const HERO_SLIDES = [
 
 /* ---------- 14. Bosh ekrandagi tezkor havolalar ---------- */
 export const QUICK_LINKS = [
-  { icon: "book",     label: "Kurslar",   href: "#courses" },
-  { icon: "users",    label: "Ustozlar",  href: "#teachers" },
-  { icon: "award",    label: "Natijalar", href: "#results" },
-  { icon: "phone",    label: "Bog'lanish", href: "#contact" }
+  { icon: "book",     label: "Kurslar",   href: "#/courses" },
+  { icon: "users",    label: "Ustozlar",  href: "#/teachers" },
+  { icon: "award",    label: "Natijalar", href: "#/results" },
+  { icon: "phone",    label: "Bog'lanish", href: "#/contact" }
 ];
 
 /* ---------- 15. Yangiliklar ----------
@@ -634,7 +635,7 @@ export const NEWS = [
 /* ---------- 16. Ko'p so'raladigan savollar (FAQ) ---------- */
 export const FAQ = [
   {
-    q: "Bilim Akademiyasi qanday markaz?",
+    q: "Interactive Education qanday markaz?",
     a: "Biz tillar, IT va aniq fanlar bo'yicha kurslar o'tadigan o'quv markazimiz. Darslar kichik guruhlarda, tajribali ustozlar tomonidan, aniq natijaga yo'naltirilgan dastur asosida o'tiladi."
   },
   {

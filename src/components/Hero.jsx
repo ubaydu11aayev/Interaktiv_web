@@ -30,7 +30,7 @@ export default function Hero() {
       id="home"
       data-nav="home"
       aria-roledescription="karusel"
-      aria-label="Bilim Akademiyasi haqida"
+      aria-label={`${SITE.name} haqida`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -67,10 +67,10 @@ export default function Hero() {
             <p className="hero__title">{HERO_SLIDES[index].title}</p>
             <p className="hero__text">{HERO_SLIDES[index].text}</p>
             <div className="hero__actions">
-              <a href="#register" className="btn btn--accent btn--lg">
+              <a href="#/register" className="btn btn--accent btn--lg">
                 Bepul sinov darsiga yozilish <Icon name="arrowRight" />
               </a>
-              <a href="#courses" className="btn btn--ghost-light btn--lg">Kurslarni ko'rish</a>
+              <a href="#/courses" className="btn btn--ghost-light btn--lg">Kurslarni ko'rish</a>
             </div>
           </div>
         </div>

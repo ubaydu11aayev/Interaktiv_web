@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { IconSlot } from './Icon';
+import { LogoMark } from './Brand';
 
 /** Sahifa yuklanish ekrani — 1 soniyadan oshmaydi (650ms + 350ms o'chish) */
 export default function Preloader() {
@@ -23,7 +23,7 @@ export default function Preloader() {
   return (
     <div className={`preloader${phase === 'hiding' ? ' is-hidden' : ''}`} aria-hidden="true">
       <div className="preloader__inner">
-        <IconSlot name="graduation" className="preloader__logo" />
+        <LogoMark withText className="preloader__logo" />
         <span className="preloader__bar"><span /></span>
       </div>
     </div>

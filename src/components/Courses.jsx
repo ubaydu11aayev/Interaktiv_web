@@ -33,20 +33,27 @@ function CourseCard({ course, index, onOpen }) {
   );
 }
 
-export default function Courses({ onOpenCourse }) {
+/** preview — bosh sahifa uchun: filtrsiz 3 ta kurs va "Barcha kurslar" tugmasi */
+export default function Courses({ onOpenCourse, preview = false }) {
   const [filter, setFilter] = useState('all');
-  const visible = COURSES.filter((c) => filter === 'all' || c.category === filter);
+  const visible = preview
+    ? COURSES.slice(0, 3)
+    : COURSES.filter((c) => filter === 'all' || c.category === filter);
 
   return (
     <section className="section section--panel" id="courses" data-nav="courses" aria-labelledby="coursesTitle">
       <div className="container">
         <SectionHead
           id="coursesTitle"
-          title={<>Bizning <span className="text-brand">kurslar</span></>}
+          title={preview ? 'Mashhur kurslar' : 'Bizning kurslar'}
           subtitle="O'zingizga mos yo'nalishni tanlang va bugunoq o'qishni boshlang."
         />
-        <Filters categories={COURSE_CATEGORIES} active={filter} onChange={setFilter} label="Kurslarni saralash" />
-        <p className="visually-hidden" aria-live="polite">{visible.length} ta kurs ko'rsatilmoqda</p>
+        {!preview && (
+          <>
+            <Filters categories={COURSE_CATEGORIES} active={filter} onChange={setFilter} label="Kurslarni saralash" />
+            <p className="visually-hidden" aria-live="polite">{visible.length} ta kurs ko'rsatilmoqda</p>
+          </>
+        )}
 
         <div className="courses-grid">
           {visible.map((course, i) => (
@@ -54,6 +61,11 @@ export default function Courses({ onOpenCourse }) {
             <CourseCard key={`${filter}-${course.id}`} course={course} index={i} onOpen={onOpenCourse} />
           ))}
         </div>
+        {preview && (
+          <div className="section-more">
+            <a className="btn btn--primary" href="#/courses">Barcha kurslar ({COURSES.length} ta) <Icon name="arrowRight" /></a>
+          </div>
+        )}
       </div>
     </section>
   );

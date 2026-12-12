@@ -4,7 +4,8 @@ import { useScrollY } from '../hooks';
 import { cx, prefersReducedMotion } from '../utils';
 import { Reveal, SectionHead } from './common';
 import { Icon, IconSlot, SocialLinks } from './Icon';
-import { Logo, NAV_ITEMS } from './Header';
+import { NAV_ITEMS } from './Header';
+import { Logo } from './Brand';
 
 const YEAR = new Date().getFullYear();
 const TG_CHAT = `https://t.me/${SITE.telegramUser}`;
@@ -106,7 +107,7 @@ export function Footer({ onOpenCourse }) {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <Logo light />
+          <Logo />
           <p>Zamonaviy o'quv markazi: tillar, IT va aniq fanlar bo'yicha sifatli ta'lim. Biz bilan kelajagingizni bugun quring.</p>
           <div className="socials"><SocialLinks socials={SITE.socials} owner={SITE.name} /></div>
         </div>
@@ -114,8 +115,8 @@ export function Footer({ onOpenCourse }) {
         <nav className="footer__col" aria-label="Tezkor havolalar">
           <h3>Tezkor havolalar</h3>
           <ul>
-            {NAV_ITEMS.filter((n) => n.id !== 'contact').map((n) => <li key={n.id}><a href={`#${n.id}`}>{n.label}</a></li>)}
-            <li><a href="#register">Ro'yxatdan o'tish</a></li>
+            {NAV_ITEMS.filter((n) => n.id !== 'contact' && n.id !== 'home').map((n) => <li key={n.id}><a href={`#/${n.id}`}>{n.label}</a></li>)}
+            <li><a href="#/register">Ro'yxatdan o'tish</a></li>
           </ul>
         </nav>
 
@@ -124,7 +125,7 @@ export function Footer({ onOpenCourse }) {
           <ul>
             {COURSES.slice(0, 7).map((c) => (
               <li key={c.id}>
-                <a href="#courses" onClick={(e) => { e.preventDefault(); onOpenCourse(c.id); }}>{c.title}</a>
+                <a href="#/courses" onClick={(e) => { e.preventDefault(); onOpenCourse(c.id); }}>{c.title}</a>
               </li>
             ))}
           </ul>

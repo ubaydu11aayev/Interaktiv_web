@@ -53,7 +53,7 @@ function NewsModal({ item, onClose }) {
         <div className="modal__body">
           {shown.body.map((p) => <p className="news-modal__p" key={p}>{p}</p>)}
           <div className="modal__actions">
-            <a className="btn btn--accent btn--lg" href="#register" onClick={onClose}>
+            <a className="btn btn--accent btn--lg" href="#/register" onClick={onClose}>
               Ro'yxatdan o'tish <Icon name="arrowRight" />
             </a>
             <button type="button" className="btn btn--outline btn--lg" onClick={onClose}>Yopish</button>
@@ -65,7 +65,8 @@ function NewsModal({ item, onClose }) {
 }
 
 /** Yangiliklar: gorizontal karusel (scroll-snap) + nuqtalar + "Batafsil" oynasi */
-export default function News() {
+/** preview — bosh sahifa uchun karusel; aks holda barcha yangiliklar to'r ko'rinishida */
+export default function News({ preview = false }) {
   const trackRef = useRef(null);
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(NEWS.length);
@@ -113,17 +114,17 @@ export default function News() {
 
         <Reveal className="news-slider">
           <div
-            className="news-track"
+            className={cx('news-track', !preview && 'news-track--grid')}
             ref={trackRef}
-            tabIndex={0}
-            aria-label="Yangiliklar ro'yxati, gorizontal aylantiring"
+            tabIndex={preview ? 0 : undefined}
+            aria-label={preview ? "Yangiliklar ro'yxati, gorizontal aylantiring" : "Barcha yangiliklar"}
             onScroll={measure}
             onKeyDown={onKeyDown}
           >
             {NEWS.map((n) => <NewsCard key={n.id} item={n} onOpen={setOpenId} />)}
           </div>
 
-          {pages > 1 && (
+          {preview && pages > 1 && (
             <div className="news-dots slider-dots" role="group" aria-label="Yangiliklar sahifasi">
               {Array.from({ length: pages }, (_, i) => (
                 <button
@@ -140,9 +141,13 @@ export default function News() {
         </Reveal>
 
         <div className="news__more">
-          <a className="btn btn--primary" href={`https://t.me/${SITE.telegramChannel}`} target="_blank" rel="noopener noreferrer">
-            <Icon name="telegram" /> Barcha yangiliklar — Telegram kanalda
-          </a>
+          {preview ? (
+            <a className="btn btn--primary" href="#/news"><Icon name="book" /> Barcha yangiliklar</a>
+          ) : (
+            <a className="btn btn--primary" href={`https://t.me/${SITE.telegramChannel}`} target="_blank" rel="noopener noreferrer">
+              <Icon name="telegram" /> Telegram kanalimizga obuna bo'ling
+            </a>
+          )}
         </div>
       </div>
 

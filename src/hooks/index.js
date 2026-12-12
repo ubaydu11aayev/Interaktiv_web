@@ -28,7 +28,7 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#3A0A1A' : '#6D0F2E');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B2147' : '#0E3A7E');
   }, [theme]);
 
   const toggle = useCallback(() => {

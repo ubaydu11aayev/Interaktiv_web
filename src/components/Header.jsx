@@ -1,34 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
-import { COURSE_CATEGORIES, SITE } from '../data';
+import { COURSE_CATEGORIES, SITE } from '../content';
+import { t } from '../i18n';
 import { useScrollY } from '../hooks';
 import { cx } from '../utils';
 import { Icon, SocialLinks } from './Icon';
 import { Logo } from './Brand';
+import LanguageSwitcher from './LanguageSwitcher';
 
 /* Desktopda menyu ikkiga bo'linadi: chap qism — logo — o'ng qism.
    items — ochiluvchi ro'yxat; to — sahifa manzili (#/...) */
 const NAV_LEFT = [
-  { to: 'home', label: 'Bosh sahifa' },
-  { label: 'Biz haqimizda', items: [
-    { to: 'about', label: 'Markaz haqida' },
-    { to: 'teachers', label: 'Ustozlar' }
+  { to: 'home', label: t('Bosh sahifa') },
+  { label: t('Biz haqimizda'), items: [
+    { to: 'about', label: t('Markaz haqida') },
+    { to: 'teachers', label: t('Ustozlar') }
   ] },
-  { label: 'Qabul', items: [
-    { to: 'register', label: "Ro'yxatdan o'tish" },
-    { to: 'pricing', label: 'Narxlar' },
-    { to: 'faq', label: 'Savol-javob' }
+  { label: t('Qabul'), items: [
+    { to: 'register', label: t("Ro'yxatdan o'tish") },
+    { to: 'pricing', label: t('Narxlar') },
+    { to: 'faq', label: t('Savol-javob') }
   ] },
-  { label: "Ta'lim", items: COURSE_CATEGORIES.map((c) => (
-    c.id === 'all' ? { to: 'courses', label: 'Barcha kurslar' } : { to: `courses/${c.id}`, label: c.label }
+  { label: t("Ta'lim"), items: COURSE_CATEGORIES.map((c) => (
+    c.id === 'all' ? { to: 'courses', label: t('Barcha kurslar') } : { to: `courses/${c.id}`, label: c.label }
   )) }
 ];
 const NAV_RIGHT = [
-  { to: 'results', label: 'Natijalar' },
-  { label: 'Yangiliklar', items: [
-    { to: 'news', label: "So'nggi yangiliklar" },
-    { to: 'gallery', label: 'Fotogalereya' }
+  { to: 'results', label: t('Natijalar') },
+  { label: t('Yangiliklar'), items: [
+    { to: 'news', label: t("So'nggi yangiliklar") },
+    { to: 'gallery', label: t('Fotogalereya') }
   ] },
-  { to: 'contact', label: 'Aloqa' }
+  { to: 'contact', label: t('Aloqa') }
 ];
 
 /** Eng yuqoridagi ingichka chiziq: telefon, email, ijtimoiy tarmoqlar (faqat desktop) */
@@ -41,7 +43,7 @@ function TopBar() {
           <li><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         </ul>
         <div className="topbar__right">
-          <span className="topbar__pill">2026–2027 o'quv yiliga qabul ochiq</span>
+          <a className="topbar__pill" href="#/register">{t("2026–2027 o'quv yiliga qabul ochiq")}</a>
           <div className="topbar__socials"><SocialLinks socials={SITE.socials} owner={SITE.name} /></div>
         </div>
       </div>
@@ -139,20 +141,21 @@ export default function Header({ activeSection }) {
         <div className="container header__inner">
           <Logo className="header__logo" />
 
-          <nav className={cx('nav', menuOpen && 'is-open')} id="nav" aria-label="Asosiy menyu" ref={navRef} onClick={closeOnLink}>
+          <nav className={cx('nav', menuOpen && 'is-open')} id="nav" aria-label={t('Asosiy menyu')} ref={navRef} onClick={closeOnLink}>
             <NavList items={NAV_LEFT} active={activeSection} openMenu={openMenu} onToggle={toggleMenu} className="nav__list--left" />
             <Logo stacked className="nav__logo" />
             <NavList items={NAV_RIGHT} active={activeSection} openMenu={openMenu} onToggle={toggleMenu} className="nav__list--right" />
-            <a href="#/register" className="btn btn--accent btn--block nav__cta">Ro'yxatdan o'tish</a>
+            <a href="#/register" className="btn btn--accent btn--block nav__cta">{t("Ro'yxatdan o'tish")}</a>
           </nav>
 
           <div className="header__actions">
-            <a href="#/register" className="btn btn--glass header__cta">Ro'yxatdan o'tish</a>
+            <a href="#/register" className="btn btn--glass header__cta">{t("Ro'yxatdan o'tish")}</a>
+            <LanguageSwitcher />
             <button
               type="button"
               ref={burgerRef}
               className="burger"
-              aria-label={menuOpen ? 'Menyuni yopish' : 'Menyuni ochish'}
+              aria-label={menuOpen ? t('Menyuni yopish') : t('Menyuni ochish')}
               aria-expanded={menuOpen}
               aria-controls="nav"
               onClick={() => setMenuOpen((o) => !o)}

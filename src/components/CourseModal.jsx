@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useDialog } from '../hooks';
 import { cx, formatNumber, getTeacher, LEVEL_CLASS } from '../utils';
 import { Icon, IconSlot } from './Icon';
+import { t } from '../i18n';
 
 /** "Batafsil" bosilganda ochiladigan kurs oynasi */
 export default function CourseModal({ course, onClose, onEnroll }) {
@@ -18,7 +19,7 @@ export default function CourseModal({ course, onClose, onEnroll }) {
     <div className={cx('modal', visible && 'is-open')} role="dialog" aria-modal="true" aria-labelledby="modalTitle" ref={ref}>
       <div className="modal__backdrop" onClick={onClose} />
       <div className="modal__dialog">
-        <button type="button" className="modal__close icon-btn" onClick={onClose} aria-label="Oynani yopish">
+        <button type="button" className="modal__close icon-btn" onClick={onClose} aria-label={t('Oynani yopish')}>
           <IconSlot name="x" />
         </button>
         <div className="modal__hero">
@@ -33,19 +34,19 @@ export default function CourseModal({ course, onClose, onEnroll }) {
           <p className="modal__desc">{c.description}</p>
 
           <div className="modal__facts">
-            <div className="modal__fact"><small>Davomiylik</small><strong>{c.duration}</strong></div>
-            <div className="modal__fact"><small>Haftada</small><strong>{c.lessonsPerWeek} dars</strong></div>
-            <div className="modal__fact"><small>Daraja</small><strong>{c.level}</strong></div>
-            <div className="modal__fact"><small>Narx</small><strong>{formatNumber(c.price)} so'm/oy</strong></div>
+            <div className="modal__fact"><small>{t('Davomiylik')}</small><strong>{c.duration}</strong></div>
+            <div className="modal__fact"><small>{t('Haftada')}</small><strong>{t('{n} dars', { n: c.lessonsPerWeek })}</strong></div>
+            <div className="modal__fact"><small>{t('Daraja')}</small><strong>{c.level}</strong></div>
+            <div className="modal__fact"><small>{t('Narx')}</small><strong>{formatNumber(c.price)} {t("so'm / oy")}</strong></div>
           </div>
 
           <div className="modal__section">
-            <h3><Icon name="book" /> To'liq dastur</h3>
+            <h3><Icon name="book" /> {t("To'liq dastur")}</h3>
             <ol className="modal__program">{c.program.map((p) => <li key={p}>{p}</li>)}</ol>
           </div>
 
           <div className="modal__section">
-            <h3><Icon name="calendar" /> Dars jadvali</h3>
+            <h3><Icon name="calendar" /> {t('Dars jadvali')}</h3>
             <ul className="modal__schedule">
               {c.schedule.map((s) => <li key={s}><Icon name="clock" /> {s}</li>)}
             </ul>
@@ -53,22 +54,23 @@ export default function CourseModal({ course, onClose, onEnroll }) {
 
           {teacher && (
             <div className="modal__section">
-              <h3><Icon name="user" /> Ustoz</h3>
-              <div className="modal__teacher">
+              <h3><Icon name="user" /> {t('Ustoz')}</h3>
+              <a className="modal__teacher" href={`#/teachers/${teacher.id}`} onClick={onClose}>
                 <img src={teacher.image} alt={teacher.name} loading="lazy" />
                 <div>
                   <strong>{teacher.name}</strong>
-                  <small>{teacher.experience} yillik tajriba · {teacher.certificates.join(', ')}</small>
+                  <small>{t('{n} yillik tajriba', { n: teacher.experience })} · {teacher.certificates.join(', ')}</small>
                 </div>
-              </div>
+                <Icon name="chevronRight" />
+              </a>
             </div>
           )}
 
           <div className="modal__actions">
             <button type="button" className="btn btn--accent btn--lg" onClick={() => onEnroll(c.id)}>
-              Kursga yozilish <Icon name="arrowRight" />
+              {t('Kursga yozilish')} <Icon name="arrowRight" />
             </button>
-            <button type="button" className="btn btn--outline btn--lg" onClick={onClose}>Yopish</button>
+            <button type="button" className="btn btn--outline btn--lg" onClick={onClose}>{t('Yopish')}</button>
           </div>
         </div>
       </div>

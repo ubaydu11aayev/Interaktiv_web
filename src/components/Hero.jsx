@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { HERO_SLIDES, QUICK_LINKS, SITE } from '../data';
+import { HERO_SLIDES, QUICK_LINKS, SITE } from '../content';
+import { t } from '../i18n';
 import { useSwipe } from '../hooks';
 import { cx, prefersReducedMotion } from '../utils';
 import { IconSlot } from './Icon';
@@ -20,8 +21,8 @@ export default function Hero() {
   // Avtomatik almashish: hover/fokusda va yashirin tabda to'xtaydi
   useEffect(() => {
     if (paused || prefersReducedMotion) return;
-    const t = setTimeout(() => { if (!document.hidden) next(); }, AUTOPLAY_MS);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => { if (!document.hidden) next(); }, AUTOPLAY_MS);
+    return () => clearTimeout(timer);
   }, [index, paused, next]);
 
   return (
@@ -29,8 +30,8 @@ export default function Hero() {
       className="hero"
       id="home"
       data-nav="home"
-      aria-roledescription="karusel"
-      aria-label={`${SITE.name} haqida`}
+      aria-roledescription={t('karusel')}
+      aria-label={t('{name} haqida', { name: SITE.name })}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -43,7 +44,7 @@ export default function Hero() {
             key={s.title}
             className={cx('hero__slide', i === index && 'is-active')}
             role="group"
-            aria-roledescription="slayd"
+            aria-roledescription={t('slayd')}
             aria-label={`${i + 1} / ${count}`}
             aria-hidden={i !== index}
           >
@@ -60,7 +61,7 @@ export default function Hero() {
       </div>
 
       <div className="container hero__content">
-        <h1 className="visually-hidden">{SITE.name} — o'quv markazi: tillar, IT va aniq fanlar</h1>
+        <h1 className="visually-hidden">{SITE.name} — {t("o'quv markazi: tillar, IT va aniq fanlar")}</h1>
         <div className="hero__text-wrap">
           {/* key — har slaydda matn animatsiyasi qaytadan boshlanadi */}
           <div className="hero__copy" key={index}>
@@ -69,7 +70,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <ul className="quick-links" aria-label="Tezkor havolalar">
+        <ul className="quick-links" aria-label={t('Tezkor havolalar')}>
           {QUICK_LINKS.map((q) => (
             <li key={q.href}>
               <a className="quick-link" href={q.href}>
@@ -80,13 +81,13 @@ export default function Hero() {
           ))}
         </ul>
 
-        <div className="hero__dots slider-dots" role="group" aria-label="Slaydni tanlash">
+        <div className="hero__dots slider-dots" role="group" aria-label={t('Slaydni tanlash')}>
           {HERO_SLIDES.map((s, i) => (
             <button
               key={s.title}
               type="button"
               className={cx('slider-dot', i === index && 'is-active')}
-              aria-label={`${i + 1}-slayd`}
+              aria-label={t('{n}-slayd', { n: i + 1 })}
               aria-current={i === index ? 'true' : undefined}
               onClick={() => go(i)}
             />

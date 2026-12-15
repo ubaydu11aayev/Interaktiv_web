@@ -1,4 +1,5 @@
-import { SITE } from '../data';
+import { SITE } from '../content';
+import { t } from '../i18n';
 import { Reveal } from './common';
 import { Icon } from './Icon';
 
@@ -7,12 +8,12 @@ export default function MapCard() {
   return (
     <Reveal className="map-card">
       <div className="map-card__head">
-        <h3>Bizning manzil</h3>
-        <p>{SITE.address}</p>
+        <h3>{t('Bizning manzil')}</h3>
+        <p><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">{SITE.address}</a></p>
       </div>
       <div className="contact__map">
         <iframe
-          title={`${SITE.name} joylashuvi — Google xarita`}
+          title={t('{name} joylashuvi — Google xarita', { name: SITE.name })}
           src={SITE.mapEmbed}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

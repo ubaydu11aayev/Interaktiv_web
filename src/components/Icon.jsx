@@ -73,9 +73,12 @@ export function IconSlot({ name, className = '' }) {
   );
 }
 
+/** Havolada aniq sahifa bormi? "https://t.me/" kabi bo'sh havolalar ko'rsatilmaydi */
+const hasProfile = (url) => /^https?:\/\/[^/]+\/./.test(url);
+
 /** Ijtimoiy tarmoq havolalari ro'yxati */
 export function SocialLinks({ socials = {}, owner = '' }) {
-  return Object.entries(socials).map(([key, url]) => (
+  return Object.entries(socials).filter(([, url]) => hasProfile(url)).map(([key, url]) => (
     <a key={key} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${owner} — ${SOCIAL_LABELS[key] || key}`}>
       <Icon name={key} />
     </a>

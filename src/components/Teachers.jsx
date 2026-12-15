@@ -1,22 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { TEACHERS } from '../data';
+import { TEACHERS } from '../content';
+import { t } from '../i18n';
 import { prefersReducedMotion } from '../utils';
-import { Reveal, SectionHead } from './common';
-import { Icon, IconSlot, SocialLinks } from './Icon';
+import { Reveal, Rich, SectionHead } from './common';
+import { Icon, IconSlot } from './Icon';
 
-function TeacherCard({ t, index }) {
+function TeacherCard({ teacher, index }) {
   return (
     <Reveal as="article" className="teacher-card" delay={(index % 4) * 0.1}>
       <div className="teacher-card__media">
-        <img src={t.image} alt={`${t.name} — ${t.subject} ustozi`} loading="lazy" width="600" height="600" />
-        <div className="teacher-card__socials"><SocialLinks socials={t.socials} owner={t.name} /></div>
+        <img src={teacher.image} alt={`${teacher.name} — ${teacher.subject}`} loading="lazy" width="600" height="600" />
       </div>
       <div className="teacher-card__body">
-        <h3 className="teacher-card__name">{t.name}</h3>
-        <p className="teacher-card__subject">{t.subject}</p>
-        <span className="teacher-card__exp"><Icon name="award" /> {t.experience} yillik tajriba</span>
-        <ul className="tags">{t.certificates.map((c) => <li key={c} className="tag">{c}</li>)}</ul>
-        <p className="teacher-card__bio">{t.bio}</p>
+        <h3 className="teacher-card__name"><a className="card-link" href={`#/teachers/${teacher.id}`}>{teacher.name}</a></h3>
+        <p className="teacher-card__subject">{teacher.subject}</p>
+        <span className="teacher-card__exp"><Icon name="award" /> {t('{n} yillik tajriba', { n: teacher.experience })}</span>
+        <ul className="tags">{teacher.certificates.map((c) => <li key={c} className="tag">{c}</li>)}</ul>
+        <p className="teacher-card__bio">{teacher.bio}</p>
+        <span className="card-more" aria-hidden="true">{t('Batafsil')} <Icon name="arrowRight" /></span>
       </div>
     </Reveal>
   );
@@ -56,25 +57,25 @@ export default function Teachers() {
       <div className="container">
         <SectionHead
           id="teachersTitle"
-          title={<>Bizning <span className="text-brand">ustozlar</span></>}
-          subtitle="Xalqaro sertifikatlarga ega, o'z ishini sevadigan professional mutaxassislar."
+          title={<Rich text={t('Bizning *ustozlar*')} />}
+          subtitle={t("Xalqaro sertifikatlarga ega, o'z ishini sevadigan professional mutaxassislar.")}
         />
         <div className="teachers-slider">
           <div
             className="teachers-track"
             ref={trackRef}
             tabIndex={0}
-            aria-label="Ustozlar ro'yxati, gorizontal aylantiring"
+            aria-label={t("Ustozlar ro'yxati, gorizontal aylantiring")}
             onScroll={updateEdges}
             onKeyDown={onKeyDown}
           >
-            {TEACHERS.map((t, i) => <TeacherCard key={t.id} t={t} index={i} />)}
+            {TEACHERS.map((x, i) => <TeacherCard key={x.id} teacher={x} index={i} />)}
           </div>
           <div className="slider-nav teachers-nav">
-            <button type="button" className="slider-btn" aria-label="Oldingi ustozlar" disabled={edges.start} onClick={() => scrollByCard(-1)}>
+            <button type="button" className="slider-btn" aria-label={t('Oldingi ustozlar')} disabled={edges.start} onClick={() => scrollByCard(-1)}>
               <IconSlot name="chevronLeft" />
             </button>
-            <button type="button" className="slider-btn" aria-label="Keyingi ustozlar" disabled={edges.end} onClick={() => scrollByCard(1)}>
+            <button type="button" className="slider-btn" aria-label={t('Keyingi ustozlar')} disabled={edges.end} onClick={() => scrollByCard(1)}>
               <IconSlot name="chevronRight" />
             </button>
           </div>

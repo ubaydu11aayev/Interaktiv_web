@@ -1,14 +1,16 @@
 # Interactive Education — o'quv markazi sayti
 
-React 19 va Vite asosida qurilgan. Ranglar: oq va ko'k. Har bir bo'lim alohida sahifa:
+React 19 va Vite asosida qurilgan. Ranglar: oq va ko'k. 3 tilda: o'zbekcha, ruscha, inglizcha. Har bir bo'lim alohida sahifa:
 
 | Sahifa | Manzil |
 | --- | --- |
-| Bosh sahifa (slayder, afzalliklar, kurslar, yangiliklar, FAQ, forma va xarita) | `#/home` |
+| Bosh sahifa (slayder, afzalliklar, yangiliklar, FAQ, forma va xarita) | `#/home` |
 | Markaz haqida · Savol-javob | `#/about` · `#/faq` |
 | Kurslar yo'nalish bo'yicha | `#/courses/tillar` · `it` · `aniq` · `abituriyent` |
 | Kurslar · Narxlar · Ustozlar · Natijalar | `#/courses` · `#/pricing` · `#/teachers` · `#/results` |
 | Galereya · Yangiliklar | `#/gallery` · `#/news` |
+| Bitta yangilik · Bitta ustoz | `#/news/n1` · `#/teachers/t1` |
+| Maxfiylik siyosati · Foydalanish shartlari | `#/privacy` · `#/terms` |
 | Aloqa (xarita, Telegram) · Ro'yxatdan o'tish | `#/contact` · `#/register` |
 
 Sahifalar ro'yxati va banner matnlari — `src/App.jsx` dagi `PAGES` ichida.
@@ -28,19 +30,30 @@ npm run preview    # yig'ilgan saytni ko'rish
 ## Tuzilma
 
 ```
-index.html              — SEO, Open Graph, shriftlar, mavzuni oldindan qo'llash
+index.html              — SEO va Open Graph
 public/                 — favicon (logotip belgisi)
 src/
   router.js             — sahifalar almashinuvi (hash: #/courses ...)
   data.js               — BARCHA kontent: kurslar, narxlar, ustozlar, natijalar, galereya
+  content.js            — data.js ning tanlangan tildagi ko'rinishi (tahrirlanmaydi)
+  i18n.js               — tillar mexanizmi: t("...") va til almashtirish
+  locales/ru.js, en.js  — ruscha va inglizcha tarjimalar
   styles.css            — stillar (ranglar fayl boshidagi :root ichida)
   telegram.js           — Telegram Bot API bilan ishlash
   utils.js              — yordamchi funksiyalar (narx formati, telefon maskasi...)
-  hooks/index.js        — useTheme, useDialog, useCountUp, useSwipe, useActiveSection...
+  hooks/index.js        — useDialog, useCountUp, useSwipe...
   components/           — har bir bo'lim alohida komponent
   components/Brand.jsx  — logotip (SVG): ko'k doira + oq belgi
   App.jsx               — sahifalarni yig'adi, modal va forma o'rtasidagi aloqa
 ```
+
+## Tillar
+
+Asosiy til — o'zbekcha. Tarjimalar `src/locales/ru.js` va `src/locales/en.js` da: chapda o'zbekcha matn, o'ngda tarjimasi.
+
+- `data.js` dagi matnni o'zgartirsangiz, ikkala tarjima faylida ham chap tomondagi matnni xuddi shunday yangilang. Aks holda u boshqa tillarda o'zbekcha chiqadi.
+- `npm run i18n` — tarjimasi yo'q matnlar ro'yxatini ko'rsatadi.
+- Muayyan tildagi havola: `https://sayt.uz/?lang=ru#/courses` yoki `?lang=en`.
 
 ## Telegram bot sozlash
 

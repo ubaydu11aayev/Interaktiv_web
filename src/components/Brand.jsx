@@ -1,4 +1,5 @@
-import { SITE } from '../data';
+import { SITE } from '../content';
+import { t } from '../i18n';
 import { cx } from '../utils';
 
 /* Belgi: ko'k doira, oq hoshiya va oq "tasdiq" belgisi (✓) */
@@ -30,7 +31,7 @@ export function LogoMark({ withText = false, className }) {
 /** Logotip havola sifatida: belgi + nom */
 export function Logo({ stacked = false, className }) {
   return (
-    <a href="#/home" className={cx('logo', stacked && 'logo--stacked', className)} aria-label={`${SITE.name} — bosh sahifa`}>
+    <a href="#/home" className={cx('logo', stacked && 'logo--stacked', className)} aria-label={`${SITE.name} — ${t('Bosh sahifa')}`}>
       <LogoMark withText={stacked} />
       <span className="logo__text">Interactive<br />Education</span>
     </a>

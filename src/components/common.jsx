@@ -29,6 +29,11 @@ export function Reveal({ as: Tag = 'div', className, delay = 0, style, children,
   );
 }
 
+/** Sarlavhadagi *yulduzcha* ichidagi so'zni rang bilan ajratadi: "Bizning *ustozlar*" */
+export function Rich({ text, className = 'text-brand' }) {
+  return text.split('*').map((part, i) => (i % 2 ? <span key={i} className={className}>{part}</span> : part));
+}
+
 /** Bo'lim sarlavhasi: kichik yorliq + sarlavha + tavsif */
 export function SectionHead({ eyebrow, title, subtitle, id }) {
   return (

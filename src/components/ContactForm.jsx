@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { SITE } from '../data';
+import { SITE } from '../content';
+import { t } from '../i18n';
 import { buildContactMessage, sendToTelegram } from '../telegram';
 import { cx, formatPhone, phoneDigits, storage } from '../utils';
 import { Reveal, SectionHead } from './common';
@@ -11,10 +12,10 @@ const MAX = 500;
 
 function validate(v) {
   return {
-    name: v.name.trim().length < 3 ? 'Ism va familiyangizni kiriting' : '',
-    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()) ? '' : "Email manzilni to'g'ri kiriting",
-    phone: phoneDigits(v.phone).length < 9 ? "Telefon raqamni to'liq kiriting" : '',
-    message: v.message.trim() ? '' : 'Xabaringizni yozing'
+    name: v.name.trim().length < 3 ? t('Ism va familiyangizni kiriting') : '',
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()) ? '' : t("Email manzilni to'g'ri kiriting"),
+    phone: phoneDigits(v.phone).length < 9 ? t("Telefon raqamni to'liq kiriting") : '',
+    message: v.message.trim() ? '' : t('Xabaringizni yozing')
   };
 }
 
@@ -39,10 +40,10 @@ export default function ContactForm() {
     setTried(true);
     const bad = Object.keys(errors).find((k) => errors[k]);
     if (bad) { formRef.current.elements[bad].focus(); return; }
-    const done = () => { setValues(EMPTY); setTried(false); setStatus({ type: 'ok', text: "Xabaringiz yuborildi. Tez orada siz bilan bog'lanamiz!" }); };
+    const done = () => { setValues(EMPTY); setTried(false); setStatus({ type: 'ok', text: t("Xabaringiz yuborildi. Tez orada siz bilan bog'lanamiz!") }); };
     if (values.website) { done(); return; } // spam-bot
     if (Date.now() - Number(storage.get('ba-last-submit') || 0) < 30000) {
-      setStatus({ type: 'error', text: 'Xabaringiz allaqachon yuborilgan. Iltimos, biroz kuting.' });
+      setStatus({ type: 'error', text: t('Xabaringiz allaqachon yuborilgan. Iltimos, biroz kuting.') });
       return;
     }
     setStatus({ type: 'loading', text: '' });
@@ -52,7 +53,7 @@ export default function ContactForm() {
       done();
     } catch (err) {
       console.error('Xabar yuborishda xato:', err);
-      setStatus({ type: 'error', text: `Xabar yuborilmadi. Qayta urinib ko'ring yoki ${SITE.phone} raqamiga qo'ng'iroq qiling.` });
+      setStatus({ type: 'error', text: t("Xabar yuborilmadi. Qayta urinib ko'ring yoki {phone} raqamiga qo'ng'iroq qiling.", { phone: SITE.phone }) });
     }
   };
 
@@ -73,21 +74,21 @@ export default function ContactForm() {
   return (
     <section className="section section--panel" id="message" aria-labelledby="messageTitle">
       <div className="container">
-        <SectionHead id="messageTitle" title="Biz bilan bog'lanish" subtitle="Savolingiz bo'lsa, yozib qoldiring — javob beramiz" />
+        <SectionHead id="messageTitle" title={t("Biz bilan bog'lanish")} subtitle={t("Savolingiz bo'lsa, yozib qoldiring — javob beramiz")} />
         <div className="form-map">
           <Reveal className="contact-card">
             <form noValidate onSubmit={onSubmit} ref={formRef}>
-              {field('name', 'Ism familiya', { type: 'text', autoComplete: 'name', maxLength: 60, placeholder: 'Ism va familiyangiz' })}
-              {field('email', 'Email manzil', { type: 'email', autoComplete: 'email', maxLength: 100, placeholder: 'email@example.com' })}
-              {field('phone', 'Telefon raqam', { type: 'tel', autoComplete: 'tel', placeholder: '+998 (90) 123-45-67', onChange: onPhone })}
-              {field('message', 'Xabar', { rows: 4, maxLength: MAX, placeholder: 'Xabar matni...' })}
+              {field('name', t('Ism familiya'), { type: 'text', autoComplete: 'name', maxLength: 60, placeholder: t('Ism va familiyangiz') })}
+              {field('email', t('Email manzil'), { type: 'email', autoComplete: 'email', maxLength: 100, placeholder: 'email@example.com' })}
+              {field('phone', t('Telefon raqam'), { type: 'tel', autoComplete: 'tel', placeholder: '+998 (90) 123-45-67', onChange: onPhone })}
+              {field('message', t('Xabar'), { rows: 4, maxLength: MAX, placeholder: t('Xabar matni...') })}
               <p className="contact-card__count">{values.message.length}/{MAX}</p>
               <div className="hp-field" aria-hidden="true">
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
               </div>
               {status.text && <p className={status.type === 'ok' ? 'form__ok' : 'form__alert'} role="status">{status.text}</p>}
               <button type="submit" className="btn btn--primary btn--block" disabled={loading}>
-                <Icon name="telegram" /> {loading ? 'Yuborilmoqda...' : 'Xabar yuborish'}
+                <Icon name="telegram" /> {loading ? t('Yuborilmoqda...') : t('Xabar yuborish')}
               </button>
             </form>
           </Reveal>

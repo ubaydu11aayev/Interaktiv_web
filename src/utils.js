@@ -1,28 +1,21 @@
 /* Umumiy yordamchi funksiyalar */
-import { COURSES, TEACHERS, COURSE_CATEGORIES } from './data';
+import { COURSES, TEACHERS, COURSE_CATEGORIES } from './content';
+import { lang, t } from './i18n';
+
+export { storage } from './storage';
 
 export const prefersReducedMotion =
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** 1250000 → "1 250 000" */
-export const formatNumber = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-
-/** localStorage ba'zi brauzerlarda (maxfiy rejim) xato beradi — try/catch bilan */
-export const storage = {
-  get(key) {
-    try { return window.localStorage.getItem(key); } catch { return null; }
-  },
-  set(key, value) {
-    try { window.localStorage.setItem(key, value); } catch { /* e'tiborsiz */ }
-  }
-};
+/** 1250000 → "1 250 000" (inglizchada "1,250,000") */
+export const formatNumber = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : ' ');
 
 export const getTeacher = (id) => TEACHERS.find((t) => t.id === id);
 export const getCourse = (id) => COURSES.find((c) => c.id === id);
 export const getCategoryLabel = (id) => COURSE_CATEGORIES.find((c) => c.id === id)?.label ?? '';
 
 /** Daraja nomini CSS klassiga moslash */
-export const LEVEL_CLASS = { "Boshlang'ich": 'beginner', "O'rta": 'middle', Yuqori: 'advanced' };
+export const LEVEL_CLASS = { [t("Boshlang'ich")]: 'beginner', [t("O'rta")]: 'middle', [t('Yuqori')]: 'advanced' };
 
 export const cx = (...classes) => classes.filter(Boolean).join(' ');
 
@@ -44,15 +37,13 @@ export function formatPhone(d) {
   return out;
 }
 
-/** Bo'limga silliq o'tish */
-export function scrollToId(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-}
-
 const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
 
-/** "2026-12-05" → "5-dekabr, 2026" */
+/** "2026-12-05" → "5-dekabr, 2026" / "5 декабря 2026 г." / "5 December 2026" */
 export function formatDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
+  if (lang !== 'uz') {
+    return new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(y, m - 1, d));
+  }
   return `${d}-${MONTHS[m - 1]}, ${y}`;
 }

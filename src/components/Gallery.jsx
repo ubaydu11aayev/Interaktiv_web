@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { GALLERY, GALLERY_CATEGORIES } from '../data';
+import { GALLERY, GALLERY_CATEGORIES } from '../content';
+import { t } from '../i18n';
 import { useDialog, useSwipe } from '../hooks';
 import { cx } from '../utils';
-import { Filters, Reveal, SectionHead } from './common';
+import { Filters, Reveal, Rich, SectionHead } from './common';
 import { Icon, IconSlot } from './Icon';
 
 /** Rasm yoki videoni kattalashtirib ko'rsatuvchi oyna (strelkalar, Esc, swipe) */
@@ -27,11 +28,11 @@ function Lightbox({ items, startIndex, onClose }) {
   const single = list.length < 2;
 
   return (
-    <div className={cx('lightbox', visible && 'is-open')} role="dialog" aria-modal="true" aria-label="Galereya ko'ruvchisi" ref={ref}>
+    <div className={cx('lightbox', visible && 'is-open')} role="dialog" aria-modal="true" aria-label={t("Galereya ko'ruvchisi")} ref={ref}>
       <div className="lightbox__backdrop" onClick={onClose} />
-      <button type="button" className="lightbox__btn lightbox__close" onClick={onClose} aria-label="Yopish (Esc)"><IconSlot name="x" /></button>
+      <button type="button" className="lightbox__btn lightbox__close" onClick={onClose} aria-label={t('Yopish (Esc)')}><IconSlot name="x" /></button>
       {!single && (
-        <button type="button" className="lightbox__btn lightbox__prev" onClick={() => go(-1)} aria-label="Oldingi (chap strelka)"><IconSlot name="chevronLeft" /></button>
+        <button type="button" className="lightbox__btn lightbox__prev" onClick={() => go(-1)} aria-label={t('Oldingi (chap strelka)')}><IconSlot name="chevronLeft" /></button>
       )}
       <figure className="lightbox__figure">
         <div className="lightbox__media" {...swipe}>
@@ -61,7 +62,7 @@ function Lightbox({ items, startIndex, onClose }) {
         </figcaption>
       </figure>
       {!single && (
-        <button type="button" className="lightbox__btn lightbox__next" onClick={() => go(1)} aria-label="Keyingi (o'ng strelka)"><IconSlot name="chevronRight" /></button>
+        <button type="button" className="lightbox__btn lightbox__next" onClick={() => go(1)} aria-label={t("Keyingi (o'ng strelka)")}><IconSlot name="chevronRight" /></button>
       )}
     </div>
   );
@@ -77,10 +78,10 @@ export default function Gallery() {
       <div className="container">
         <SectionHead
           id="galleryTitle"
-          title={<>Video va <span className="text-brand">rasmlar</span></>}
-          subtitle="Darslarimiz, tadbirlarimiz va bitiruvchilarimiz hayotidan qiziqarli lahzalar."
+          title={<Rich text={t('Video va *rasmlar*')} />}
+          subtitle={t('Darslarimiz, tadbirlarimiz va bitiruvchilarimiz hayotidan qiziqarli lahzalar.')}
         />
-        <Filters categories={GALLERY_CATEGORIES} active={filter} onChange={setFilter} label="Galereyani saralash" />
+        <Filters categories={GALLERY_CATEGORIES} active={filter} onChange={setFilter} label={t('Galereyani saralash')} />
 
         <div className="gallery-grid">
           {visible.map((item, i) => {
@@ -92,7 +93,7 @@ export default function Gallery() {
                 key={`${filter}-${item.title}`}
                 className={cx('gallery-item', isVideo && 'gallery-item--video', item.size && `gallery-item--${item.size}`)}
                 delay={(i % 4) * 0.06}
-                aria-label={`${isVideo ? "Videoni ko'rish" : 'Rasmni kattalashtirish'}: ${item.title}`}
+                aria-label={`${isVideo ? t("Videoni ko'rish") : t('Rasmni kattalashtirish')}: ${item.title}`}
                 onClick={() => setLightbox((s) => ({ items: visible, index: i, openId: s.openId + 1 }))}
               >
                 <img src={item.thumb} alt={item.alt} loading="lazy" />

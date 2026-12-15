@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { FAQ } from '../data';
+import { FAQ } from '../content';
+import { t } from '../i18n';
 import { cx } from '../utils';
 import { Reveal, SectionHead } from './common';
 
@@ -13,8 +14,8 @@ export default function Faq() {
       <div className="container">
         <SectionHead
           id="faqTitle"
-          title="Ko'p so'raladigan savollar"
-          subtitle="Javob topa olmadingizmi? Bizga qo'ng'iroq qiling yoki Telegram'da yozing."
+          title={t("Ko'p so'raladigan savollar")}
+          subtitle={t("Javob topa olmadingizmi? Bizga qo'ng'iroq qiling yoki Telegram'da yozing.")}
         />
         <Reveal as="ul" className="faq">
           {FAQ.map((item, i) => {

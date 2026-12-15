@@ -8,6 +8,7 @@
    Ular kiritilmagan bo'lsa, forma DEMO rejimda ishlaydi.
    ========================================================================= */
 import { SITE } from './data';
+import { lang } from './i18n';
 
 export const BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '';
 export const CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID || '';
@@ -29,7 +30,7 @@ export function buildTelegramMessage(d) {
     `🕐 <b>Qulay vaqt:</b> ${esc(d.time)}`,
     ...(d.comment ? [`💬 <b>Izoh:</b> ${esc(d.comment)}`] : []),
     '',
-    `🗓 ${date} · 🌐 Sayt orqali`
+    `🗓 ${date} · 🌐 Sayt orqali (${lang.toUpperCase()})`
   ].join('\n');
 }
 
@@ -41,7 +42,9 @@ export function buildContactMessage(d) {
     `👤 <b>Ism:</b> ${esc(d.name.trim())}`,
     `📧 <b>Email:</b> ${esc(d.email.trim())}`,
     `📞 <b>Telefon:</b> ${esc(d.phone)}`,
-    `💬 <b>Xabar:</b> ${esc(d.message.trim())}`
+    `💬 <b>Xabar:</b> ${esc(d.message.trim())}`,
+    '',
+    `🌐 Sayt tili: ${lang.toUpperCase()}`
   ].join('\n');
 }
 

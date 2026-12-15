@@ -20,6 +20,7 @@ export const SITE = {
   // Google Maps: maps.google.com da manzilni toping → "Ulashish" → "Xaritani joylashtirish"
   // yoki quyidagi formatda koordinatani almashtiring.
   mapEmbed: "https://maps.google.com/maps?q=41.3385,69.2850&z=15&output=embed",
+  mapLink: "https://www.google.com/maps/search/?api=1&query=41.3385,69.2850", // manzil bosilganda ochiladi
   telegramUser: "interactive_edu_admin", // t.me/<username> — admin bilan yozishma
   telegramChannel: "interactive_edu",    // t.me/<kanal> — rasmiy kanal
   socials: {
@@ -32,19 +33,19 @@ export const SITE = {
 
 /* ---------- 2. Hero statistikasi ---------- */
 export const STATS = [
-  { value: 5000, suffix: "+", label: "Bitiruvchi o'quvchi" },
-  { value: 50,   suffix: "+", label: "Tajribali ustoz" },
-  { value: 15,   suffix: "+", label: "Turli yo'nalishdagi kurs" },
-  { value: 95,   suffix: "%", label: "Muvaffaqiyat ko'rsatkichi" }
+  { value: 5000, suffix: "+", label: "Bitiruvchi o'quvchi", to: "results" },
+  { value: 50,   suffix: "+", label: "Tajribali ustoz", to: "teachers" },
+  { value: 15,   suffix: "+", label: "Turli yo'nalishdagi kurs", to: "courses" },
+  { value: 95,   suffix: "%", label: "Muvaffaqiyat ko'rsatkichi", to: "results" }
 ];
 
 /* ---------- 3. "Nega biz?" afzalliklari (icon — main.js dagi ICONS kaliti) ---------- */
 export const ADVANTAGES = [
-  { icon: "graduation", title: "Tajribali ustozlar",     text: "Xalqaro sertifikatga ega, 5–15 yillik tajribali mutaxassislar dars beradi." },
-  { icon: "users",      title: "Kichik guruhlar",        text: "Guruhda 8–12 nafargacha o'quvchi — har biriga yetarli e'tibor qaratiladi." },
-  { icon: "monitor",    title: "Zamonaviy sinflar",      text: "Interaktiv doskalar, konditsioner va qulay mebel bilan jihozlangan xonalar." },
-  { icon: "award",      title: "Sertifikat",             text: "Kursni muvaffaqiyatli tugatganlarga markazning rasmiy sertifikati beriladi." },
-  { icon: "calendar",   title: "Moslashuvchan jadval",   text: "Ertalab, tushdan keyin yoki kechqurun — o'zingizga qulay vaqtni tanlang." }
+  { icon: "graduation", to: "teachers", title: "Tajribali ustozlar",     text: "Xalqaro sertifikatga ega, 5–15 yillik tajribali mutaxassislar dars beradi." },
+  { icon: "users",      to: "pricing", title: "Kichik guruhlar",        text: "Guruhda 8–12 nafargacha o'quvchi — har biriga yetarli e'tibor qaratiladi." },
+  { icon: "monitor",    to: "gallery", title: "Zamonaviy sinflar",      text: "Interaktiv doskalar, konditsioner va qulay mebel bilan jihozlangan xonalar." },
+  { icon: "award",      to: "results", title: "Sertifikat",             text: "Kursni muvaffaqiyatli tugatganlarga markazning rasmiy sertifikati beriladi." },
+  { icon: "calendar",   to: "courses", title: "Moslashuvchan jadval",   text: "Ertalab, tushdan keyin yoki kechqurun — o'zingizga qulay vaqtni tanlang." }
 ];
 
 /* ---------- 4. Kurs kategoriyalari (filtr tugmalari) ---------- */
@@ -407,14 +408,14 @@ export const TEACHERS = [
 
 /* ---------- 8. O'quvchilar natijalari ---------- */
 export const RESULTS = [
-  { name: "Aziza Rahmonova",  result: "IELTS 7.5",       detail: "Ingliz tili (IELTS) · 5 oyda",   image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
-  { name: "Javohir Usmonov",  result: "Grant — TATU",    detail: "Abituriyentlar · 2026",          image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80" },
-  { name: "Madina Qodirova",  result: "DTM 189 ball",    detail: "Abituriyentlar · 2026",          image: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=400&q=80" },
-  { name: "Sherzod Karimov",  result: "Junior Developer", detail: "Frontend · EPAM'da ishlaydi",   image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
-  { name: "Nilufar Saidova",  result: "TOPIK 5",         detail: "Koreys tili · Koreyada o'qiydi", image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80" },
-  { name: "Doniyor Ergashev", result: "IELTS 8.0",       detail: "Ingliz tili (IELTS) · 7 oyda",   image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80" },
-  { name: "Sevara Alimova",   result: "Grant — TDTU",    detail: "Abituriyentlar · 2025",          image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
-  { name: "Otabek Nurmatov",  result: "Olimpiada g'olibi", detail: "Matematika · viloyat bosqichi", image: "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=400&q=80" }
+  { name: "Aziza Rahmonova",  result: "IELTS 7.5",       detail: "Ingliz tili (IELTS) · 5 oyda", courseId: "ielts",   image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
+  { name: "Javohir Usmonov",  result: "Grant — TATU",    detail: "Abituriyentlar · 2026", courseId: "abituriyent",          image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80" },
+  { name: "Madina Qodirova",  result: "DTM 189 ball",    detail: "Abituriyentlar · 2026", courseId: "abituriyent",          image: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=400&q=80" },
+  { name: "Sherzod Karimov",  result: "Junior Developer", detail: "Frontend · EPAM'da ishlaydi", courseId: "frontend",   image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
+  { name: "Nilufar Saidova",  result: "TOPIK 5",         detail: "Koreys tili · Koreyada o'qiydi", courseId: "korean", image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80" },
+  { name: "Doniyor Ergashev", result: "IELTS 8.0",       detail: "Ingliz tili (IELTS) · 7 oyda", courseId: "ielts",   image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80" },
+  { name: "Sevara Alimova",   result: "Grant — TDTU",    detail: "Abituriyentlar · 2025", courseId: "abituriyent",          image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
+  { name: "Otabek Nurmatov",  result: "Olimpiada g'olibi", detail: "Matematika · viloyat bosqichi", courseId: "math", image: "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=400&q=80" }
 ];
 
 /* ---------- 9. Fikrlar (testimonials) ---------- */
@@ -422,6 +423,7 @@ export const TESTIMONIALS = [
   {
     name: "Aziza Rahmonova",
     course: "Ingliz tili (IELTS)",
+    courseId: "ielts",
     rating: 5,
     text: "Dastlab IELTS 5.0 edim, 5 oyda 7.5 oldim! Dilnoza opaning Writing bo'yicha darslari juda foydali bo'ldi. Har oyda o'tkazilgan Mock imtihonlar haqiqiy imtihon stressini yengishga yordam berdi.",
     image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80"
@@ -429,13 +431,15 @@ export const TESTIMONIALS = [
   {
     name: "Javohir Usmonov",
     course: "Abituriyentlar uchun tayyorlov",
+    courseId: "abituriyent",
     rating: 5,
-    text: "Haftalik DTM testlari tufayli imtihonda umuman hayajonlanmadim. Ustozlar har bir xatoni tahlil qilib berishdi. Natijada TATU'ga grant asosida o'qishga kirdim. Rahmat, Bilim Akademiyasi!",
+    text: "Haftalik DTM testlari tufayli imtihonda umuman hayajonlanmadim. Ustozlar har bir xatoni tahlil qilib berishdi. Natijada TATU'ga grant asosida o'qishga kirdim. Rahmat, Interactive Education!",
     image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80"
   },
   {
     name: "Sherzod Karimov",
     course: "Frontend dasturlash",
+    courseId: "frontend",
     rating: 5,
     text: "Kurs davomida 6 ta real loyiha qildim va portfolio yig'dim. Jasur aka nafaqat kod yozishni, balki jamoada ishlashni ham o'rgatdi. Kursni tugatib, 2 oy ichida ishga joylashdim.",
     image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"
@@ -443,6 +447,7 @@ export const TESTIMONIALS = [
   {
     name: "Nilufar Saidova",
     course: "Koreys tili",
+    courseId: "korean",
     rating: 5,
     text: "Hangulni bilmay kelgan edim, 8 oyda TOPIK 5 oldim. Darslar juda qiziqarli — koreys madaniyati, filmlar, qo'shiqlar orqali o'rgandik. Hozir Seulda o'qiyapman!",
     image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=200&q=80"
@@ -450,6 +455,7 @@ export const TESTIMONIALS = [
   {
     name: "Gulnora Tursunova",
     course: "Matematika (ota-ona fikri)",
+    courseId: "math",
     rating: 4,
     text: "O'g'lim matematikadan qiynalardi, endi bu uning sevimli faniga aylandi. Har oy natijalar haqida hisobot yuborishadi — bu ota-ona sifatida menga juda yoqadi.",
     image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80"
@@ -543,7 +549,7 @@ export const QUICK_LINKS = [
 
 /* ---------- 15. Yangiliklar ----------
    date: YYYY-MM-DD,  readTime: daqiqa,  likes: yoqtirishlar soni
-   body: "Batafsil" oynasidagi to'liq matn (har element — alohida xatboshi) */
+   body: yangilik sahifasidagi to'liq matn (har element — alohida xatboshi) */
 export const NEWS = [
   {
     id: "n1",
@@ -665,8 +671,28 @@ export const ABOUT = {
   image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80",
   alt: "O'quvchilar noutbuk atrofida birga shug'ullanmoqda",
   values: [
-    { icon: "award",      title: "Missiyamiz",         text: "Har bir o'quvchiga sifatli bilim va mustaqil fikrlash ko'nikmasini berish." },
-    { icon: "eye",        title: "Kelajak qarashimiz", text: "Zamonaviy kasblar va nufuzli universitetlarga yo'l ochadigan markaz bo'lish." },
-    { icon: "users",      title: "Qadriyatlarimiz",    text: "Hurmat, mas'uliyat, halollik va har bir o'quvchiga individual yondashuv." }
+    { icon: "award",      to: "courses", title: "Missiyamiz",         text: "Har bir o'quvchiga sifatli bilim va mustaqil fikrlash ko'nikmasini berish." },
+    { icon: "eye",        to: "results", title: "Kelajak qarashimiz", text: "Zamonaviy kasblar va nufuzli universitetlarga yo'l ochadigan markaz bo'lish." },
+    { icon: "users",      to: "teachers", title: "Qadriyatlarimiz",    text: "Hurmat, mas'uliyat, halollik va har bir o'quvchiga individual yondashuv." }
+  ]
+};
+
+/* ---------- 18. Maxfiylik siyosati va foydalanish shartlari ----------
+   ESLATMA: bu — namuna matn. Saytni ishga tushirishdan oldin yurist bilan tekshirib oling. */
+export const LEGAL = {
+  privacy: [
+    { title: "Qanday ma'lumotlarni yig'amiz", text: ["Faqat siz formada o'zingiz yozgan ma'lumotlar: ism familiya, telefon raqam, email, yosh, tanlangan kurs, qulay vaqt va xabar matni."] },
+    { title: "Ma'lumotlardan qanday foydalanamiz", text: ["Siz bilan bog'lanish, savolingizga javob berish, darajangizni aniqlash va mos guruhni tanlash uchun.", "Ma'lumotlaringizni reklama maqsadida sotmaymiz."] },
+    { title: "Ma'lumotlar qayerga yuboriladi", text: ["Formadagi ma'lumotlar Telegram xizmati orqali markaz administratoriga yetkaziladi. Saytning o'zida ular saqlanmaydi."] },
+    { title: "Brauzeringizda saqlanadigan ma'lumotlar", text: ["Tanlangan til, yoqtirgan yangiliklaringiz va oxirgi ariza vaqti faqat sizning brauzeringizda saqlanadi. Ularni brauzer sozlamalaridan o'chirishingiz mumkin."] },
+    { title: "Tashqi xizmatlar", text: ["Sahifalarda Google xaritasi, YouTube videolari va Unsplash rasmlari ishlatiladi. Bu xizmatlar o'z maxfiylik qoidalariga amal qiladi."] },
+    { title: "Sizning huquqlaringiz", text: ["Ma'lumotlaringizni ko'rish, tuzatish yoki o'chirishni istalgan vaqtda so'rashingiz mumkin."] }
+  ],
+  terms: [
+    { title: "Umumiy qoidalar", text: ["Saytdan foydalanish orqali siz ushbu shartlarga rozilik bildirasiz."] },
+    { title: "Ariza va ro'yxatdan o'tish", text: ["Saytdagi ariza — dastlabki so'rov. Guruhdagi joy administrator siz bilan bog'lanib tasdiqlagandan keyin band qilinadi.", "Formada to'g'ri va o'zingizga tegishli ma'lumotlarni kiriting."] },
+    { title: "Narxlar va to'lov", text: ["Saytdagi narxlar ma'lumot uchun berilgan va o'zgarishi mumkin. Yakuniy narx va to'lov tartibi o'quv shartnomasida ko'rsatiladi."] },
+    { title: "Dars jadvali", text: ["Jadval guruhlar to'lishiga qarab o'zgarishi mumkin. O'zgarishlar haqida o'quvchilarga oldindan xabar beriladi."] },
+    { title: "Sayt materiallari", text: ["Saytdagi matn va dizayndan markazning roziligisiz foydalanish mumkin emas."] }
   ]
 };

@@ -1,6 +1,6 @@
 /* Qayta ishlatiladigan React hook'lar */
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { prefersReducedMotion, storage } from '../utils';
+import { useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion } from '../utils';
 
 /* ---------- Scroll pozitsiyasi (rAF bilan cheklangan) ---------- */
 export function useScrollY() {
@@ -16,44 +16,6 @@ export function useScrollY() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   return y;
-}
-
-/* ---------- Tungi / kunduzgi rejim (localStorage'da saqlanadi) ---------- */
-const THEME_KEY = 'ba-theme';
-
-export function useTheme() {
-  const [theme, setTheme] = useState(() =>
-    document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
-  );
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B2147' : '#0E3A7E');
-  }, [theme]);
-
-  const toggle = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      storage.set(THEME_KEY, next);
-      return next;
-    });
-  }, []);
-
-  return [theme, toggle];
-}
-
-/* ---------- Ekranda ko'rinayotgan bo'lim (menyu uchun) ---------- */
-export function useActiveSection(defaultId = 'home') {
-  const [active, setActive] = useState(defaultId);
-  useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.dataset.nav); });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('[data-nav]').forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
-  return active;
 }
 
 /* ---------- Element ko'rinish maydoniga kirganini aniqlash (bir marta) ---------- */

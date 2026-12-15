@@ -15,9 +15,10 @@ import Results from './components/Results';
 import Gallery from './components/Gallery';
 import News from './components/News';
 import Faq from './components/Faq';
+import ContactForm from './components/ContactForm';
 import RegisterForm from './components/RegisterForm';
 import { CtaBand, PageHeader } from './components/PageHeader';
-import { Contact, FloatingButtons, Footer, TelegramSection } from './components/ContactSections';
+import { Contact, Footer, TelegramSection } from './components/ContactSections';
 
 /* Har bir bo'lim — alohida sahifa: sarlavha, tavsif va banner ikonkasi */
 const PAGES = {
@@ -80,10 +81,9 @@ export default function App() {
         <>
           <Hero />
           <Features />
-          <Courses preview onOpenCourse={setOpenCourseId} />
           <News preview />
           <Faq />
-          <RegisterForm withMap />
+          <ContactForm />
         </>
       );
   }
@@ -101,7 +101,6 @@ export default function App() {
       </main>
 
       <Footer onOpenCourse={setOpenCourseId} />
-      <FloatingButtons />
       <CourseModal course={openCourseId ? getCourse(openCourseId) : null} onClose={closeCourse} onEnroll={enroll} />
     </>
   );

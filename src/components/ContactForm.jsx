@@ -1,0 +1,99 @@
+import { useRef, useState } from 'react';
+import { SITE } from '../data';
+import { buildContactMessage, sendToTelegram } from '../telegram';
+import { cx, formatPhone, phoneDigits, storage } from '../utils';
+import { Reveal, SectionHead } from './common';
+import { Icon } from './Icon';
+import MapCard from './MapCard';
+
+const EMPTY = { name: '', email: '', phone: '', message: '', website: '' };
+const MAX = 500;
+
+function validate(v) {
+  return {
+    name: v.name.trim().length < 3 ? 'Ism va familiyangizni kiriting' : '',
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()) ? '' : "Email manzilni to'g'ri kiriting",
+    phone: phoneDigits(v.phone).length < 9 ? "Telefon raqamni to'liq kiriting" : '',
+    message: v.message.trim() ? '' : 'Xabaringizni yozing'
+  };
+}
+
+/** Bosh sahifa: xabar formasi va xarita yonma-yon */
+export default function ContactForm() {
+  const [values, setValues] = useState(EMPTY);
+  const [tried, setTried] = useState(false);
+  const [status, setStatus] = useState({ type: 'idle', text: '' }); // idle | loading | ok | error
+  const formRef = useRef(null);
+  const errors = validate(values);
+  const set = (name) => (e) => setValues((v) => ({ ...v, [name]: e.target.value }));
+
+  // Qavs yoki chiziqcha o'chirilsa — oxirgi raqam ham o'chadi
+  const onPhone = (e) => {
+    let d = phoneDigits(e.target.value);
+    if (e.nativeEvent.inputType?.startsWith('delete') && d && d === phoneDigits(values.phone)) d = d.slice(0, -1);
+    setValues((v) => ({ ...v, phone: formatPhone(d) }));
+  };
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setTried(true);
+    const bad = Object.keys(errors).find((k) => errors[k]);
+    if (bad) { formRef.current.elements[bad].focus(); return; }
+    const done = () => { setValues(EMPTY); setTried(false); setStatus({ type: 'ok', text: "Xabaringiz yuborildi. Tez orada siz bilan bog'lanamiz!" }); };
+    if (values.website) { done(); return; } // spam-bot
+    if (Date.now() - Number(storage.get('ba-last-submit') || 0) < 30000) {
+      setStatus({ type: 'error', text: 'Xabaringiz allaqachon yuborilgan. Iltimos, biroz kuting.' });
+      return;
+    }
+    setStatus({ type: 'loading', text: '' });
+    try {
+      await sendToTelegram(buildContactMessage(values));
+      storage.set('ba-last-submit', String(Date.now()));
+      done();
+    } catch (err) {
+      console.error('Xabar yuborishda xato:', err);
+      setStatus({ type: 'error', text: `Xabar yuborilmadi. Qayta urinib ko'ring yoki ${SITE.phone} raqamiga qo'ng'iroq qiling.` });
+    }
+  };
+
+  const field = (name, label, props) => {
+    const Tag = props.rows ? 'textarea' : 'input';
+    const error = tried && errors[name];
+    return (
+      <div className={cx('field', error && 'is-invalid')}>
+        <label className="field__label" htmlFor={`c-${name}`}>{label}</label>
+        <Tag className="field__input" id={`c-${name}`} name={name} value={values[name]} onChange={set(name)}
+             aria-invalid={Boolean(error)} aria-describedby={error ? `c-${name}-error` : undefined} {...props} />
+        {error && <p className="field__error" id={`c-${name}-error`}>{error}</p>}
+      </div>
+    );
+  };
+  const loading = status.type === 'loading';
+
+  return (
+    <section className="section section--panel" id="message" aria-labelledby="messageTitle">
+      <div className="container">
+        <SectionHead id="messageTitle" title="Biz bilan bog'lanish" subtitle="Savolingiz bo'lsa, yozib qoldiring — javob beramiz" />
+        <div className="form-map">
+          <Reveal className="contact-card">
+            <form noValidate onSubmit={onSubmit} ref={formRef}>
+              {field('name', 'Ism familiya', { type: 'text', autoComplete: 'name', maxLength: 60, placeholder: 'Ism va familiyangiz' })}
+              {field('email', 'Email manzil', { type: 'email', autoComplete: 'email', maxLength: 100, placeholder: 'email@example.com' })}
+              {field('phone', 'Telefon raqam', { type: 'tel', autoComplete: 'tel', placeholder: '+998 (90) 123-45-67', onChange: onPhone })}
+              {field('message', 'Xabar', { rows: 4, maxLength: MAX, placeholder: 'Xabar matni...' })}
+              <p className="contact-card__count">{values.message.length}/{MAX}</p>
+              <div className="hp-field" aria-hidden="true">
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
+              </div>
+              {status.text && <p className={status.type === 'ok' ? 'form__ok' : 'form__alert'} role="status">{status.text}</p>}
+              <button type="submit" className="btn btn--primary btn--block" disabled={loading}>
+                <Icon name="telegram" /> {loading ? 'Yuborilmoqda...' : 'Xabar yuborish'}
+              </button>
+            </form>
+          </Reveal>
+          <MapCard />
+        </div>
+      </div>
+    </section>
+  );
+}

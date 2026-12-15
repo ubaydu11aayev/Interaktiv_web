@@ -31,7 +31,7 @@
   --brand-text: #0E3A7E;     /* matn sifatida ishlatiladigan brend rangi */
   --header-bg: #0E3A7E;
   --topbar-bg: #0A2D63;
-  --dark-section: #0A2552;   /* ro'yxatdan o'tish / footer fon */
+  --dark-section: #0E3A7E;   /* ro'yxatdan o'tish / footer fon */
 
   /* Soyalar */
   --shadow-sm: 0 1px 2px rgba(10, 30, 70, .05), 0 1px 3px rgba(10, 30, 70, .07);
@@ -45,14 +45,14 @@
   --radius: 14px;
   --radius-lg: 20px;
   --radius-full: 999px;
-  --header-h: 76px;
-  --topbar-h: 40px;
-  --container: 1240px;
+  --header-h: 80px;
+  --topbar-h: 36px;
+  --container: 1280px;
   --section-y: 72px;
 
   /* Tipografiya */
-  --font-head: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
 
   --transition: 0.3s ease;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
@@ -1270,4 +1270,72 @@ button.nav__link { width: 100%; display: flex; align-items: center; justify-cont
 /* Torroq desktop: yuqori chiziqda faqat asosiy ma'lumot */
 @media (max-width: 1279px) {
   .topbar__info li:nth-child(3) { display: none; }
+}
+
+/* ===================== ANIQ O'LCHAMLAR (bosh sahifa uslubi) ===================== */
+h1, h2, h3, .hero__title, .section-title, .page-hero__title { letter-spacing: 0; font-weight: 700; }
+.section-title { font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: 16px; }
+.section-subtitle { font-size: 1.125rem; color: var(--text); }
+.section-head { max-width: 900px; margin-bottom: 56px; }
+.btn { font-weight: 600; border-radius: 8px; }
+
+.hero__overlay { background: linear-gradient(90deg, rgba(0, 0, 0, .6) 0%, rgba(0, 0, 0, .32) 55%, rgba(0, 0, 0, .15) 100%); }
+.hero__title { font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1; max-width: 664px; margin-bottom: 14px; }
+.hero__text { font-size: clamp(1.1rem, 2.4vw, 1.5rem); margin-bottom: 0; }
+.quick-link { min-height: 66px; font-size: .875rem; font-weight: 700; border-radius: 8px; background: rgba(255, 255, 255, .2); }
+.quick-link .icon { width: 26px; height: 26px; color: #fff; }
+.hero__dots .slider-dot, .hero__dots .slider-dot.is-active,
+.news-dots .slider-dot, .news-dots .slider-dot.is-active { width: 8px; height: 8px; }
+.hero__dots .slider-dot.is-active { background: #fff; }
+
+.section--panel { padding-block: 20px; }
+#why { padding-top: 40px; }
+.section--panel > .container { border-radius: 16px; box-shadow: none; }
+.why__list { gap: 36px; }
+.why-item__title { font-size: 1.25rem; margin-bottom: 4px; }
+.why-item__text { font-size: 1rem; }
+.why__media img { border-radius: 16px; }
+.stats { margin-top: 56px; gap: 24px; }
+.stat { border-radius: 16px; padding: 32px 14px; }
+.stat__value { font-size: clamp(1.9rem, 5vw, 2.25rem); font-weight: 700; }
+
+.news-card { border-radius: 16px; }
+.news-card__body { padding: 24px; }
+.news-card__title { font-size: 1.25rem; line-height: 1.4; margin-bottom: 12px; }
+.news-card__text { font-size: 1rem; color: var(--text); }
+
+.faq { max-width: 896px; gap: 16px; }
+.faq__item { border-radius: 12px; }
+.faq__q button { min-height: 64px; padding: 16px 24px; font-size: 1.125rem; font-weight: 600; }
+.faq__icon { width: 32px; height: 32px; }
+
+.contact-card { position: relative; padding: 24px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-md); }
+.contact-card .field { margin-bottom: 24px; }
+.contact-card .field__label { font-size: .875rem; color: var(--brand-text); margin-bottom: 8px; }
+.contact-card .field__input { min-height: 46px; font-size: .875rem; border-radius: 8px; background: var(--surface); }
+.contact-card .field:has(textarea) { margin-bottom: 6px; }
+.contact-card__count { text-align: right; font-size: .875rem; color: var(--text-soft); margin-bottom: 18px; }
+.form__ok { padding: 12px 14px; margin-bottom: 14px; border-radius: 8px; background: #DCFCE7; color: #166534; font-size: .9rem; }
+.map-card { border-radius: 16px; }
+.map-card__head h3 { font-size: 1.25rem; }
+.footer__col h3 { font-size: 1.125rem; }
+
+@media (min-width: 1024px) {
+  .section--panel > .container { padding: 40px 24px 64px; }
+  .hero { min-height: 0; height: calc(var(--topbar-h) + var(--header-h) + 600px); padding: calc(var(--topbar-h) + var(--header-h)) 0 18px; }
+  .hero__text-wrap { align-items: flex-end; padding-bottom: 72px; }
+  .hero__content { gap: 22px; }
+  .nav__list, .nav { gap: 18px; }
+  .nav__link { padding: 8px 0; font-size: 1rem; font-weight: 400; }
+  .nav__link:hover { background: none; }
+  .nav__link::after { display: none; }
+  .nav__logo { margin-inline: 14px; }
+  .header__cta { min-height: 40px; padding: 8px 16px; border: 0; font-weight: 400; font-size: 1rem; }
+  .why { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .form-map { gap: 64px; }
+  .contact-card { padding: 32px; }
+}
+@media (min-width: 1280px) {
+  .nav__list, .nav { gap: 32px; }
+  .nav__logo { margin-inline: 0; }
 }

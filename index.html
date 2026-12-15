@@ -21,21 +21,8 @@
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Mavzuni React yuklanishidan OLDIN qo'llash (oq "miltillash"ning oldini oladi) -->
-    <script>
-      (function () {
-        document.documentElement.classList.add('js');
-        try {
-          var t = localStorage.getItem('ba-theme');
-          // Standart — oq rejim; tungi rejim faqat foydalanuvchi o'zi tanlasa
-          document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
-        } catch (e) { /* localStorage yopiq — yorug' rejim */ }
-      })();
-    </script>
+    <script>document.documentElement.classList.add('js');</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://images.unsplash.com" />
   </head>
   <body>

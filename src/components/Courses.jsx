@@ -33,27 +33,20 @@ function CourseCard({ course, index, onOpen }) {
   );
 }
 
-/** preview — bosh sahifa uchun: filtrsiz 3 ta kurs va "Barcha kurslar" tugmasi */
-export default function Courses({ onOpenCourse, preview = false, initialFilter = '' }) {
+export default function Courses({ onOpenCourse, initialFilter = '' }) {
   const [filter, setFilter] = useState(() => (COURSE_CATEGORIES.some((c) => c.id === initialFilter) ? initialFilter : 'all'));
-  const visible = preview
-    ? COURSES.slice(0, 3)
-    : COURSES.filter((c) => filter === 'all' || c.category === filter);
+  const visible = COURSES.filter((c) => filter === 'all' || c.category === filter);
 
   return (
     <section className="section section--panel" id="courses" data-nav="courses" aria-labelledby="coursesTitle">
       <div className="container">
         <SectionHead
           id="coursesTitle"
-          title={preview ? 'Mashhur kurslar' : 'Bizning kurslar'}
+          title="Bizning kurslar"
           subtitle="O'zingizga mos yo'nalishni tanlang va bugunoq o'qishni boshlang."
         />
-        {!preview && (
-          <>
-            <Filters categories={COURSE_CATEGORIES} active={filter} onChange={setFilter} label="Kurslarni saralash" />
-            <p className="visually-hidden" aria-live="polite">{visible.length} ta kurs ko'rsatilmoqda</p>
-          </>
-        )}
+        <Filters categories={COURSE_CATEGORIES} active={filter} onChange={setFilter} label="Kurslarni saralash" />
+        <p className="visually-hidden" aria-live="polite">{visible.length} ta kurs ko'rsatilmoqda</p>
 
         <div className="courses-grid">
           {visible.map((course, i) => (
@@ -61,11 +54,6 @@ export default function Courses({ onOpenCourse, preview = false, initialFilter =
             <CourseCard key={`${filter}-${course.id}`} course={course} index={i} onOpen={onOpenCourse} />
           ))}
         </div>
-        {preview && (
-          <div className="section-more">
-            <a className="btn btn--primary" href="#/courses">Barcha kurslar ({COURSES.length} ta) <Icon name="arrowRight" /></a>
-          </div>
-        )}
       </div>
     </section>
   );

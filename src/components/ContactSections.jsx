@@ -1,7 +1,5 @@
 /* Telegram bo'limi, Aloqa + xarita, Footer va suzuvchi tugmalar */
 import { COURSES, SITE } from '../data';
-import { useScrollY } from '../hooks';
-import { cx, prefersReducedMotion } from '../utils';
 import { Reveal, SectionHead } from './common';
 import { Icon, IconSlot, SocialLinks } from './Icon';
 import { Logo } from './Brand';
@@ -132,24 +130,5 @@ export function Footer({ onOpenCourse }) {
         </div>
       </div>
     </footer>
-  );
-}
-
-/** Pastki o'ng burchakdagi Telegram (pulse) va "Yuqoriga qaytish" tugmalari */
-export function FloatingButtons() {
-  const showTop = useScrollY() > 600;
-  const toTop = () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    [...document.querySelectorAll('.header .logo')].find((l) => l.offsetParent)?.focus({ preventScroll: true });
-  };
-  return (
-    <>
-      <a className="tg-float" href={TG_CHAT} target="_blank" rel="noopener noreferrer" aria-label="Telegram orqali yozish">
-        <IconSlot name="telegram" />
-      </a>
-      <button type="button" className={cx('to-top', showTop && 'is-visible')} onClick={toTop} aria-label="Sahifa boshiga qaytish" tabIndex={showTop ? 0 : -1}>
-        <IconSlot name="arrowUp" />
-      </button>
-    </>
   );
 }

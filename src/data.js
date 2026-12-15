@@ -44,8 +44,7 @@ export const ADVANTAGES = [
   { icon: "users",      title: "Kichik guruhlar",        text: "Guruhda 8–12 nafargacha o'quvchi — har biriga yetarli e'tibor qaratiladi." },
   { icon: "monitor",    title: "Zamonaviy sinflar",      text: "Interaktiv doskalar, konditsioner va qulay mebel bilan jihozlangan xonalar." },
   { icon: "award",      title: "Sertifikat",             text: "Kursni muvaffaqiyatli tugatganlarga markazning rasmiy sertifikati beriladi." },
-  { icon: "calendar",   title: "Moslashuvchan jadval",   text: "Ertalab, tushdan keyin yoki kechqurun — o'zingizga qulay vaqtni tanlang." },
-  { icon: "gift",       title: "Bepul sinov darsi",      text: "Birinchi dars mutlaqo bepul: ustoz va metodikamiz bilan oldindan tanishing." }
+  { icon: "calendar",   title: "Moslashuvchan jadval",   text: "Ertalab, tushdan keyin yoki kechqurun — o'zingizga qulay vaqtni tanlang." }
 ];
 
 /* ---------- 4. Kurs kategoriyalari (filtr tugmalari) ---------- */
@@ -521,7 +520,7 @@ export const HERO_SLIDES = [
     alt: "Sinfxonada ustoz o'quvchilarga dars o'tmoqda"
   },
   {
-    title: "Sifatli ta'lim — muvaffaqiyat kaliti",
+    title: "Bugungi bilim — ertangi yutuq",
     text: "Kichik guruhlar va har bir o'quvchiga individual yondashuv",
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80",
     alt: "O'quvchilar noutbuk atrofida birga shug'ullanmoqda"
@@ -649,10 +648,6 @@ export const FAQ = [
   {
     q: "Kursga qanday yozilish mumkin?",
     a: "Saytdagi ro'yxatdan o'tish formasini to'ldiring yoki bizga qo'ng'iroq qiling. Administratorimiz siz bilan bog'lanib, daraja testi va bepul sinov darsi vaqtini belgilaydi."
-  },
-  {
-    q: "Birinchi dars haqiqatan bepulmi?",
-    a: "Ha. Birinchi sinov darsi mutlaqo bepul. Unda ustoz va dars uslubi bilan tanishasiz, keyin kursni davom ettirish yoki yo'qligini o'zingiz hal qilasiz."
   },
   {
     q: "To'lovni qanday amalga oshirish mumkin?",

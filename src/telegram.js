@@ -33,6 +33,18 @@ export function buildTelegramMessage(d) {
   ].join('\n');
 }
 
+/** Bosh sahifadagi "Biz bilan bog'lanish" formasi uchun xabar */
+export function buildContactMessage(d) {
+  return [
+    `✉️ <b>Yangi xabar — ${esc(SITE.name)}</b>`,
+    '',
+    `👤 <b>Ism:</b> ${esc(d.name.trim())}`,
+    `📧 <b>Email:</b> ${esc(d.email.trim())}`,
+    `📞 <b>Telefon:</b> ${esc(d.phone)}`,
+    `💬 <b>Xabar:</b> ${esc(d.message.trim())}`
+  ].join('\n');
+}
+
 export async function sendToTelegram(text) {
   if (!isConfigured()) {
     console.warn('[Demo] VITE_TELEGRAM_BOT_TOKEN / VITE_TELEGRAM_CHAT_ID sozlanmagan. Xabar yuborilmadi:\n' + text);

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { COURSE_CATEGORIES, SITE } from '../data';
-import { useScrollY, useTheme } from '../hooks';
+import { useScrollY } from '../hooks';
 import { cx } from '../utils';
 import { Icon, SocialLinks } from './Icon';
 import { Logo } from './Brand';
@@ -11,8 +11,7 @@ const NAV_LEFT = [
   { to: 'home', label: 'Bosh sahifa' },
   { label: 'Biz haqimizda', items: [
     { to: 'about', label: 'Markaz haqida' },
-    { to: 'teachers', label: 'Ustozlar' },
-    { to: 'gallery', label: 'Galereya' }
+    { to: 'teachers', label: 'Ustozlar' }
   ] },
   { label: 'Qabul', items: [
     { to: 'register', label: "Ro'yxatdan o'tish" },
@@ -25,7 +24,10 @@ const NAV_LEFT = [
 ];
 const NAV_RIGHT = [
   { to: 'results', label: 'Natijalar' },
-  { to: 'news', label: 'Yangiliklar' },
+  { label: 'Yangiliklar', items: [
+    { to: 'news', label: "So'nggi yangiliklar" },
+    { to: 'gallery', label: 'Fotogalereya' }
+  ] },
   { to: 'contact', label: 'Aloqa' }
 ];
 
@@ -37,7 +39,6 @@ function TopBar() {
         <ul className="topbar__info">
           <li><Icon name="phone" /><a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a></li>
           <li><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-          <li><Icon name="clock" /><span>{SITE.workHours}</span></li>
         </ul>
         <div className="topbar__right">
           <span className="topbar__pill">2026–2027 o'quv yiliga qabul ochiq</span>
@@ -89,12 +90,10 @@ function NavList({ items, active, openMenu, onToggle, className }) {
 
 export default function Header({ activeSection }) {
   const scrolled = useScrollY() > 20;
-  const [theme, toggleTheme] = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null); // ochiq turgan ro'yxat nomi
   const navRef = useRef(null);
   const burgerRef = useRef(null);
-  const isDark = theme === 'dark';
 
   // Mobil menyu: scroll bloklash, Esc bilan yopish, desktopga o'tganda yopish
   useEffect(() => {
@@ -143,20 +142,11 @@ export default function Header({ activeSection }) {
           <nav className={cx('nav', menuOpen && 'is-open')} id="nav" aria-label="Asosiy menyu" ref={navRef} onClick={closeOnLink}>
             <NavList items={NAV_LEFT} active={activeSection} openMenu={openMenu} onToggle={toggleMenu} className="nav__list--left" />
             <Logo stacked className="nav__logo" />
-            <NavList items={NAV_RIGHT} active={activeSection} className="nav__list--right" />
+            <NavList items={NAV_RIGHT} active={activeSection} openMenu={openMenu} onToggle={toggleMenu} className="nav__list--right" />
             <a href="#/register" className="btn btn--accent btn--block nav__cta">Ro'yxatdan o'tish</a>
           </nav>
 
           <div className="header__actions">
-            <button
-              type="button"
-              className="icon-btn theme-toggle"
-              onClick={toggleTheme}
-              aria-pressed={isDark}
-              aria-label={isDark ? "Kunduzgi rejimga o'tish" : "Tungi rejimga o'tish"}
-            >
-              <span className="icon-slot"><Icon name={isDark ? 'moon' : 'sun'} /></span>
-            </button>
             <a href="#/register" className="btn btn--glass header__cta">Ro'yxatdan o'tish</a>
             <button
               type="button"

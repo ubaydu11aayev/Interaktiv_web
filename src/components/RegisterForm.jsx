@@ -2,9 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { COURSES, COURSE_CATEGORIES, SITE } from '../data';
 import { buildTelegramMessage, sendToTelegram } from '../telegram';
 import { cx, formatPhone, getCourse, phoneDigits, prefersReducedMotion, storage } from '../utils';
-import { Reveal, SectionHead } from './common';
+import { Reveal } from './common';
 import { Icon, IconSlot } from './Icon';
-import MapCard from './MapCard';
 
 const INITIAL = { name: '', phone: '', age: '', course: '', time: '', comment: '', website: '' };
 
@@ -48,8 +47,7 @@ const COURSE_GROUPS = COURSE_CATEGORIES
   .map((cat) => ({ ...cat, courses: COURSES.filter((c) => c.category === cat.id) }))
   .filter((g) => g.courses.length);
 
-/** withMap — bosh sahifa uchun: oq panelda forma va xarita yonma-yon */
-export default function RegisterForm({ prefill, withMap = false }) {
+export default function RegisterForm({ prefill }) {
   const [values, setValues] = useState(INITIAL);
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState('idle'); // idle | loading | success
@@ -258,20 +256,6 @@ export default function RegisterForm({ prefill, withMap = false }) {
       )}
     </Reveal>
   );
-
-  if (withMap) {
-    return (
-      <section className="section section--panel" id="register" aria-labelledby="registerTitle">
-        <div className="container">
-          <SectionHead id="registerTitle" title="Biz bilan bog'lanish" subtitle="Savollaringiz bormi? Ariza qoldiring — o'zimiz qo'ng'iroq qilamiz!" />
-          <div className="form-map">
-            {formCard}
-            <MapCard />
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section className="section register" id="register" aria-labelledby="registerTitle">

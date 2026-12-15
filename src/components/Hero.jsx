@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { HERO_SLIDES, QUICK_LINKS, SITE } from '../data';
 import { useSwipe } from '../hooks';
 import { cx, prefersReducedMotion } from '../utils';
-import { Icon, IconSlot } from './Icon';
+import { IconSlot } from './Icon';
 
 const AUTOPLAY_MS = 6500;
 
@@ -66,12 +66,6 @@ export default function Hero() {
           <div className="hero__copy" key={index}>
             <p className="hero__title">{HERO_SLIDES[index].title}</p>
             <p className="hero__text">{HERO_SLIDES[index].text}</p>
-            <div className="hero__actions">
-              <a href="#/register" className="btn btn--accent btn--lg">
-                Bepul sinov darsiga yozilish <Icon name="arrowRight" />
-              </a>
-              <a href="#/courses" className="btn btn--ghost-light btn--lg">Kurslarni ko'rish</a>
-            </div>
           </div>
         </div>
 

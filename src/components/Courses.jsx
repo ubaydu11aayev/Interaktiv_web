@@ -34,8 +34,8 @@ function CourseCard({ course, index, onOpen }) {
 }
 
 /** preview — bosh sahifa uchun: filtrsiz 3 ta kurs va "Barcha kurslar" tugmasi */
-export default function Courses({ onOpenCourse, preview = false }) {
-  const [filter, setFilter] = useState('all');
+export default function Courses({ onOpenCourse, preview = false, initialFilter = '' }) {
+  const [filter, setFilter] = useState(() => (COURSE_CATEGORIES.some((c) => c.id === initialFilter) ? initialFilter : 'all'));
   const visible = preview
     ? COURSES.slice(0, 3)
     : COURSES.filter((c) => filter === 'all' || c.category === filter);

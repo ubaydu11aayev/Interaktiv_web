@@ -4,9 +4,10 @@ import { useScrollY } from '../hooks';
 import { cx, prefersReducedMotion } from '../utils';
 import { Reveal, SectionHead } from './common';
 import { Icon, IconSlot, SocialLinks } from './Icon';
-import { NAV_ITEMS } from './Header';
 import { Logo } from './Brand';
+import MapCard from './MapCard';
 
+const FOOTER_LINKS = [['about', 'Markaz haqida'], ['courses', 'Kurslar'], ['pricing', 'Narxlar'], ['teachers', 'Ustozlar'], ['results', 'Natijalar'], ['news', 'Yangiliklar']];
 const YEAR = new Date().getFullYear();
 const TG_CHAT = `https://t.me/${SITE.telegramUser}`;
 const TG_CHANNEL = `https://t.me/${SITE.telegramChannel}`;
@@ -77,25 +78,7 @@ export function Contact() {
               </li>
             ))}
           </Reveal>
-          <Reveal className="map-card">
-            <div className="map-card__head">
-              <h3>Bizning manzil</h3>
-              <p>{SITE.address}</p>
-            </div>
-            <div className="contact__map">
-              <iframe
-                title={`${SITE.name} joylashuvi — Google xarita`}
-                src={SITE.mapEmbed}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
-            <p className="map-card__hours">
-              <Icon name="clock" />
-              <span>{SITE.workHours}<br />{SITE.workHoursNote}</span>
-            </p>
-          </Reveal>
+          <MapCard />
         </div>
       </div>
     </section>
@@ -115,7 +98,7 @@ export function Footer({ onOpenCourse }) {
         <nav className="footer__col" aria-label="Tezkor havolalar">
           <h3>Tezkor havolalar</h3>
           <ul>
-            {NAV_ITEMS.filter((n) => n.id !== 'contact' && n.id !== 'home').map((n) => <li key={n.id}><a href={`#/${n.id}`}>{n.label}</a></li>)}
+            {FOOTER_LINKS.map(([to, label]) => <li key={to}><a href={`#/${to}`}>{label}</a></li>)}
             <li><a href="#/register">Ro'yxatdan o'tish</a></li>
           </ul>
         </nav>

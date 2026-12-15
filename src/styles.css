@@ -21,7 +21,7 @@
   /* Mavzu ranglari (yorug') */
   --bg: #FFFFFF;
   --bg-alt: #F4F8FD;
-  --page-bg: #EEF3FA;        /* oq panellar ortidagi sahifa foni */
+  --page-bg: #FFFFFF;        /* oq panellar ortidagi sahifa foni */
   --surface: #FFFFFF;
   --surface-2: #F3F7FC;
   --text: #0F1E36;
@@ -259,6 +259,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; font-weight: 7
 .topbar { display: none; }
 .topbar__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .topbar__info { display: flex; align-items: center; gap: 22px; }
+.topbar__info li, .topbar__pill { white-space: nowrap; }
 .topbar__info li { display: inline-flex; align-items: center; gap: 7px; }
 .topbar__info .icon { width: 15px; height: 15px; color: var(--accent); }
 .topbar__info a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
@@ -920,25 +921,80 @@ textarea.field__input { resize: vertical; min-height: 96px; }
 
 /* ===================== ICHKI SAHIFA BANNERI ===================== */
 .page-hero {
-  position: relative; isolation: isolate; overflow: hidden;
-  padding: calc(var(--header-h) + 52px) 0 60px;
-  color: #fff; background: var(--primary-600);
+  position: relative; isolation: isolate; overflow: hidden; text-align: center;
+  padding: calc(var(--header-h) + 48px) 0 56px; color: #fff;
+  background: linear-gradient(120deg, var(--primary-600) 0%, var(--primary) 50%, #1B57B0 100%);
 }
-.page-hero__bg { position: absolute; inset: 0; z-index: -1; }
-.page-hero__bg img { width: 100%; height: 100%; object-fit: cover; }
-.page-hero__bg::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(100deg, rgba(5, 20, 48, .94) 0%, rgba(14, 58, 126, .82) 55%, rgba(14, 58, 126, .55) 100%);
+.page-hero::before, .page-hero::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 0 0 60px rgba(255, 255, 255, .025), 0 0 0 130px rgba(255, 255, 255, .02);
 }
-.page-hero__inner { animation: hero-in .7s var(--ease-out) both; }
-.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .9rem; color: rgba(255, 255, 255, .75); }
-.breadcrumb .icon { width: 14px; height: 14px; }
-.breadcrumb a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.breadcrumb [aria-current] { color: #fff; font-weight: 600; }
-.page-hero__title { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; margin: 12px 0 10px; }
-.page-hero__text { max-width: 640px; font-size: 1.08rem; color: rgba(255, 255, 255, .86); }
-.page-hero + .section--panel { padding-top: 32px; }
+.page-hero::before { width: 320px; height: 320px; left: -110px; bottom: -190px; }
+.page-hero::after { width: 420px; height: 420px; right: -150px; top: -170px; }
+.page-hero__inner { display: flex; flex-direction: column; align-items: center; animation: hero-in .7s var(--ease-out) both; }
+.page-hero__icon { width: 72px; height: 72px; border-radius: 50%; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .28); margin-bottom: 20px; }
+.page-hero__icon .icon { width: 32px; height: 32px; }
+.page-hero__title { font-size: clamp(1.9rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: .01em; text-transform: uppercase; margin-bottom: 12px; overflow-wrap: anywhere; }
+.page-hero__text { max-width: 680px; font-size: 1.1rem; color: rgba(255, 255, 255, .88); margin-bottom: 26px; }
 .page-hero + .register { margin-top: 0; }
+
+/* Ichki sahifalar: to'liq kenglikdagi, fon almashinib turadigan bo'limlar */
+.page--inner .section--panel { padding-block: 0; }
+.page--inner .section--panel:nth-of-type(odd) { background: var(--bg-alt); }
+.page--inner .section--panel > .container:not(.cta-band) { background: none; border: 0; box-shadow: none; border-radius: 0; }
+.page--inner .section--cta { padding-block: 40px; }
+.page--inner #telegram { padding-block: 48px; }
+
+/* Markaz haqida */
+.about { display: grid; gap: 32px; align-items: center; }
+.about__copy p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 18px; }
+.values, .directions { display: grid; gap: 20px; }
+.value-card, .direction-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 28px 24px; box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.value-card { text-align: center; }
+.value-card:hover, .direction-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.value-card h3, .direction-card h3 { color: var(--brand-text); font-size: 1.15rem; margin: 14px 0 8px; }
+.value-card p { color: var(--text-muted); }
+.direction-card { display: flex; flex-direction: column; border-top: 4px solid var(--primary); }
+.direction-card h3 { margin-top: 0; }
+.direction-card ul { display: grid; gap: 8px; margin-bottom: 22px; flex: 1; align-content: start; color: var(--text-muted); font-size: .94rem; }
+.direction-card li { display: flex; gap: 8px; }
+.direction-card li .icon { width: 16px; height: 16px; margin-top: 4px; color: var(--primary-400); }
+
+/* Forma va xarita yonma-yon */
+.form-map { display: grid; gap: 24px; }
+.form-map .register__card { border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+
+/* Menyudagi ochiluvchi ro'yxatlar (mobil: akkordeon) */
+button.nav__link { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.nav__link .icon { width: 16px; height: 16px; transition: transform var(--transition); }
+.nav__group.is-open .nav__link .icon { transform: rotate(180deg); }
+.nav__drop { display: none; }
+.nav__group.is-open .nav__drop { display: block; }
+.nav__drop ul { margin: 2px 0 6px 16px; padding-left: 10px; border-left: 2px solid var(--border); }
+.nav__drop a { display: block; padding: 10px 14px; border-radius: 8px; font-weight: 500; transition: background-color var(--transition), padding var(--transition); }
+.nav__drop a:hover { background: var(--surface-2); }
+
+/* Asosiy tugma: ko'k gradient va yaltirash effekti; to'q fonda — oq */
+.btn--accent, .btn--primary { --btn-bg: linear-gradient(135deg, var(--primary) 0%, #1F5FBF 100%); --btn-color: #fff; border: 0; overflow: hidden; }
+.btn--accent:hover, .btn--primary:hover { --btn-bg: linear-gradient(135deg, var(--primary-600) 0%, var(--primary) 100%); box-shadow: var(--shadow-brand); }
+.btn--white, .cta-band .btn--accent, .tg-card .btn--accent, .plan--popular .btn--accent { --btn-bg: #fff; --btn-color: #0E3A7E; }
+.btn--white:hover, .cta-band .btn--accent:hover, .tg-card .btn--accent:hover, .plan--popular .btn--accent:hover { --btn-bg: #E8F0FC; box-shadow: 0 14px 28px -12px rgba(0, 0, 0, .45); }
+.btn--white:hover .icon { transform: translateX(-3px); }
+.btn--accent::after, .btn--primary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-18deg);
+  transition: left .7s var(--ease-out); pointer-events: none;
+}
+.btn--accent:hover::after, .btn--primary:hover::after { left: 120%; }
+.form__submit .btn__spinner { border-color: rgba(255, 255, 255, .35); border-top-color: #fff; }
+:root:not([data-theme="dark"]) .news-dots .slider-dot.is-active,
+:root:not([data-theme="dark"]) .testimonials .slider-dot.is-active { background: var(--primary); }
+
 .page:focus { outline: none; }
 
 /* "Barchasi" tugmasi bo'lim oxirida */
@@ -967,9 +1023,14 @@ textarea.field__input { resize: vertical; min-height: 96px; }
 }
 @media (min-width: 768px) {
   .news-track--grid { grid-template-columns: repeat(2, 1fr); }
+  .directions { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 1024px) {
-  .page-hero { padding: calc(var(--topbar-h) + var(--header-h) + 64px) 0 72px; }
+  .page-hero { padding: calc(var(--topbar-h) + var(--header-h) + 60px) 0 72px; }
+  .about { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .values { grid-template-columns: repeat(3, 1fr); }
+  .directions { grid-template-columns: repeat(4, 1fr); }
+  .form-map { grid-template-columns: 1fr 1fr; gap: 40px; }
   .news-track--grid { grid-template-columns: repeat(3, 1fr); }
   .section--panel > .container.cta-band { grid-template-columns: 1.2fr 1fr; }
   .cta-band__actions { justify-content: flex-end; }
@@ -1154,7 +1215,20 @@ textarea.field__input { resize: vertical; min-height: 96px; }
   .nav__link:hover::after, .nav__link.is-active::after { transform: scaleX(1); }
   .nav__link.is-active { color: #fff; background: none; }
 
-  .hero { min-height: clamp(640px, 100svh, 920px); }
+  .hero { min-height: clamp(620px, 82svh, 800px); }
+  /* Ochiluvchi ro'yxat: hover yoki bosish bilan */
+  button.nav__link { width: auto; }
+  .nav__group { position: relative; }
+  .nav__drop, .nav__group.is-open .nav__drop {
+    display: block; position: absolute; top: 100%; left: 0; padding-top: 14px; min-width: 230px;
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+  }
+  .nav__group:hover .nav__drop, .nav__group.is-open .nav__drop { opacity: 1; visibility: visible; transform: none; }
+  .nav__group:hover .nav__link .icon { transform: rotate(180deg); }
+  .nav__drop ul { margin: 0; padding: 8px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; background: var(--header-bg); box-shadow: 0 24px 48px -12px rgba(5, 18, 45, .6); }
+  .nav__drop a { color: #fff; font-size: .92rem; }
+  .nav__drop a:hover { background: rgba(255, 255, 255, .14); padding-left: 20px; }
   .why { grid-template-columns: 1.05fr 1fr; gap: 56px; }
   .why__list { grid-template-columns: 1fr; gap: 22px; }
   .news-card { flex-basis: calc((100% - 40px) / 3); }
@@ -1192,3 +1266,8 @@ textarea.field__input { resize: vertical; min-height: 96px; }
 
 /* Telegram kartasi panellar bilan bir xil kenglikda */
 #telegram > .container { width: calc(100% - 24px); max-width: var(--container); padding-inline: 0; }
+
+/* Torroq desktop: yuqori chiziqda faqat asosiy ma'lumot */
+@media (max-width: 1279px) {
+  .topbar__info li:nth-child(3) { display: none; }
+}

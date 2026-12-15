@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { COURSES, COURSE_CATEGORIES, SITE } from '../data';
 import { buildTelegramMessage, sendToTelegram } from '../telegram';
 import { cx, formatPhone, getCourse, phoneDigits, prefersReducedMotion, storage } from '../utils';
-import { Reveal } from './common';
+import { Reveal, SectionHead } from './common';
 import { Icon, IconSlot } from './Icon';
+import MapCard from './MapCard';
 
 const INITIAL = { name: '', phone: '', age: '', course: '', time: '', comment: '', website: '' };
 
@@ -47,7 +48,8 @@ const COURSE_GROUPS = COURSE_CATEGORIES
   .map((cat) => ({ ...cat, courses: COURSES.filter((c) => c.category === cat.id) }))
   .filter((g) => g.courses.length);
 
-export default function RegisterForm({ prefill }) {
+/** withMap — bosh sahifa uchun: oq panelda forma va xarita yonma-yon */
+export default function RegisterForm({ prefill, withMap = false }) {
   const [values, setValues] = useState(INITIAL);
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState('idle'); // idle | loading | success
@@ -160,8 +162,119 @@ export default function RegisterForm({ prefill }) {
 
   const loading = status === 'loading';
 
+  const formCard = (
+    <Reveal className="register__card">
+      {status === 'success' ? (
+        <div className="form-success" tabIndex={-1} ref={successRef}>
+          <svg className="form-success__icon" viewBox="0 0 52 52" aria-hidden="true">
+            <circle className="form-success__circle" cx="26" cy="26" r="24" fill="none" />
+            <path className="form-success__check" fill="none" d="M15 27l7 7 15-15" />
+          </svg>
+          <h3>Arizangiz qabul qilindi!</h3>
+          <p>Tez orada siz bilan bog'lanamiz!</p>
+          <button type="button" className="btn btn--outline" onClick={() => setStatus('idle')}>Yana ariza yuborish</button>
+        </div>
+      ) : (
+        <form className="form" noValidate onSubmit={onSubmit} aria-describedby="formNote">
+          <h3 className="form__title">Ariza qoldirish</h3>
+
+          {/* Spam botlar uchun tuzoq (foydalanuvchiga ko'rinmaydi) */}
+          <div className="hp-field" aria-hidden="true">
+            <label htmlFor="f-website">Website</label>
+            <input type="text" id="f-website" name="website" tabIndex={-1} autoComplete="off"
+                   value={values.website} onChange={(e) => set('website', e.target.value)} />
+          </div>
+
+          <div className={fieldClass('name')}>
+            <label className="field__label" htmlFor="f-name">Ism familiya <span aria-hidden="true">*</span></label>
+            <input className="field__input" type="text" autoComplete="name" placeholder="Masalan: Aziz Karimov" maxLength={60}
+                   {...inputProps('name')} onChange={(e) => set('name', e.target.value)} onBlur={onBlur('name')} />
+            <p className="field__error" id="f-name-error">{showError('name')}</p>
+          </div>
+
+          <div className="form__row">
+            <div className={fieldClass('phone')}>
+              <label className="field__label" htmlFor="f-phone">Telefon <span aria-hidden="true">*</span></label>
+              <input className="field__input" type="tel" autoComplete="tel" inputMode="tel" placeholder="+998 (90) 123-45-67"
+                     {...inputProps('phone')} onChange={onPhoneChange} onFocus={onPhoneFocus} onBlur={onPhoneBlur} />
+              <p className="field__error" id="f-phone-error">{showError('phone')}</p>
+            </div>
+            <div className={fieldClass('age')}>
+              <label className="field__label" htmlFor="f-age">Yosh <span aria-hidden="true">*</span></label>
+              <input className="field__input" type="number" inputMode="numeric" min={5} max={80} placeholder="18"
+                     {...inputProps('age')} onChange={(e) => set('age', e.target.value)} onBlur={onBlur('age')} />
+              <p className="field__error" id="f-age-error">{showError('age')}</p>
+            </div>
+          </div>
+
+          <div className={fieldClass('course')}>
+            <label className="field__label" htmlFor="f-course">Kurs <span aria-hidden="true">*</span></label>
+            <div className="select-wrap">
+              <select className="field__input" {...inputProps('course')} onChange={(e) => { set('course', e.target.value); touch('course'); }}>
+                <option value="">Kursni tanlang</option>
+                {COURSE_GROUPS.map((g) => (
+                  <optgroup key={g.id} label={g.label}>
+                    {g.courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+            </div>
+            <p className="field__error" id="f-course-error">{showError('course')}</p>
+          </div>
+
+          <fieldset className={fieldClass('time')}>
+            <legend className="field__label">Qulay vaqt <span aria-hidden="true">*</span></legend>
+            <div className="time-options" aria-describedby="f-time-error">
+              {TIME_OPTIONS.map((o) => (
+                <label className="time-option" key={o.value}>
+                  <input type="radio" name="time" value={o.value} checked={values.time === o.value}
+                         aria-invalid={touched.time ? Boolean(errors.time) : undefined}
+                         onChange={() => { set('time', o.value); touch('time'); }} />
+                  <span><strong>{o.value}</strong><small>{o.hint}</small></span>
+                </label>
+              ))}
+            </div>
+            <p className="field__error" id="f-time-error">{showError('time')}</p>
+          </fieldset>
+
+          <div className={fieldClass('comment')}>
+            <label className="field__label" htmlFor="f-comment">Izoh <span className="field__optional">(ixtiyoriy)</span></label>
+            <textarea className="field__input" rows={3} maxLength={500} placeholder="Savolingiz yoki istaklaringiz..."
+                      {...inputProps('comment')} onChange={(e) => set('comment', e.target.value)} onBlur={onBlur('comment')} />
+            <div className="field__meta">
+              <p className="field__error" id="f-comment-error">{showError('comment')}</p>
+              <span className="field__count">{values.comment.length} / 500</span>
+            </div>
+          </div>
+
+          {alert && <p className="form__alert" role="alert">{alert}</p>}
+
+          <button type="submit" className={cx('btn btn--accent btn--lg btn--block form__submit', loading && 'is-loading')} disabled={loading} aria-busy={loading}>
+            <span className="btn__label">{loading ? 'Yuborilmoqda...' : 'Arizani yuborish'}</span>
+            {loading ? <span className="btn__spinner" aria-hidden="true" /> : <Icon name="arrowRight" />}
+          </button>
+          <p className="form__note" id="formNote">Tugmani bosish orqali shaxsiy ma'lumotlaringizni qayta ishlashga rozilik bildirasiz.</p>
+        </form>
+      )}
+    </Reveal>
+  );
+
+  if (withMap) {
+    return (
+      <section className="section section--panel" id="register" aria-labelledby="registerTitle">
+        <div className="container">
+          <SectionHead id="registerTitle" title="Biz bilan bog'lanish" subtitle="Savollaringiz bormi? Ariza qoldiring — o'zimiz qo'ng'iroq qilamiz!" />
+          <div className="form-map">
+            {formCard}
+            <MapCard />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section className="section register" id="register" data-nav="contact" aria-labelledby="registerTitle">
+    <section className="section register" id="register" aria-labelledby="registerTitle">
       <div className="container register__inner">
         <Reveal className="register__info">
           <span className="eyebrow eyebrow--light">Ro'yxatdan o'tish</span>
@@ -186,100 +299,7 @@ export default function RegisterForm({ prefill }) {
           </div>
         </Reveal>
 
-        <Reveal className="register__card">
-          {status === 'success' ? (
-            <div className="form-success" tabIndex={-1} ref={successRef}>
-              <svg className="form-success__icon" viewBox="0 0 52 52" aria-hidden="true">
-                <circle className="form-success__circle" cx="26" cy="26" r="24" fill="none" />
-                <path className="form-success__check" fill="none" d="M15 27l7 7 15-15" />
-              </svg>
-              <h3>Arizangiz qabul qilindi!</h3>
-              <p>Tez orada siz bilan bog'lanamiz!</p>
-              <button type="button" className="btn btn--outline" onClick={() => setStatus('idle')}>Yana ariza yuborish</button>
-            </div>
-          ) : (
-            <form className="form" noValidate onSubmit={onSubmit} aria-describedby="formNote">
-              <h3 className="form__title">Ariza qoldirish</h3>
-
-              {/* Spam botlar uchun tuzoq (foydalanuvchiga ko'rinmaydi) */}
-              <div className="hp-field" aria-hidden="true">
-                <label htmlFor="f-website">Website</label>
-                <input type="text" id="f-website" name="website" tabIndex={-1} autoComplete="off"
-                       value={values.website} onChange={(e) => set('website', e.target.value)} />
-              </div>
-
-              <div className={fieldClass('name')}>
-                <label className="field__label" htmlFor="f-name">Ism familiya <span aria-hidden="true">*</span></label>
-                <input className="field__input" type="text" autoComplete="name" placeholder="Masalan: Aziz Karimov" maxLength={60}
-                       {...inputProps('name')} onChange={(e) => set('name', e.target.value)} onBlur={onBlur('name')} />
-                <p className="field__error" id="f-name-error">{showError('name')}</p>
-              </div>
-
-              <div className="form__row">
-                <div className={fieldClass('phone')}>
-                  <label className="field__label" htmlFor="f-phone">Telefon <span aria-hidden="true">*</span></label>
-                  <input className="field__input" type="tel" autoComplete="tel" inputMode="tel" placeholder="+998 (90) 123-45-67"
-                         {...inputProps('phone')} onChange={onPhoneChange} onFocus={onPhoneFocus} onBlur={onPhoneBlur} />
-                  <p className="field__error" id="f-phone-error">{showError('phone')}</p>
-                </div>
-                <div className={fieldClass('age')}>
-                  <label className="field__label" htmlFor="f-age">Yosh <span aria-hidden="true">*</span></label>
-                  <input className="field__input" type="number" inputMode="numeric" min={5} max={80} placeholder="18"
-                         {...inputProps('age')} onChange={(e) => set('age', e.target.value)} onBlur={onBlur('age')} />
-                  <p className="field__error" id="f-age-error">{showError('age')}</p>
-                </div>
-              </div>
-
-              <div className={fieldClass('course')}>
-                <label className="field__label" htmlFor="f-course">Kurs <span aria-hidden="true">*</span></label>
-                <div className="select-wrap">
-                  <select className="field__input" {...inputProps('course')} onChange={(e) => { set('course', e.target.value); touch('course'); }}>
-                    <option value="">Kursni tanlang</option>
-                    {COURSE_GROUPS.map((g) => (
-                      <optgroup key={g.id} label={g.label}>
-                        {g.courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
-                      </optgroup>
-                    ))}
-                  </select>
-                </div>
-                <p className="field__error" id="f-course-error">{showError('course')}</p>
-              </div>
-
-              <fieldset className={fieldClass('time')}>
-                <legend className="field__label">Qulay vaqt <span aria-hidden="true">*</span></legend>
-                <div className="time-options" aria-describedby="f-time-error">
-                  {TIME_OPTIONS.map((o) => (
-                    <label className="time-option" key={o.value}>
-                      <input type="radio" name="time" value={o.value} checked={values.time === o.value}
-                             aria-invalid={touched.time ? Boolean(errors.time) : undefined}
-                             onChange={() => { set('time', o.value); touch('time'); }} />
-                      <span><strong>{o.value}</strong><small>{o.hint}</small></span>
-                    </label>
-                  ))}
-                </div>
-                <p className="field__error" id="f-time-error">{showError('time')}</p>
-              </fieldset>
-
-              <div className={fieldClass('comment')}>
-                <label className="field__label" htmlFor="f-comment">Izoh <span className="field__optional">(ixtiyoriy)</span></label>
-                <textarea className="field__input" rows={3} maxLength={500} placeholder="Savolingiz yoki istaklaringiz..."
-                          {...inputProps('comment')} onChange={(e) => set('comment', e.target.value)} onBlur={onBlur('comment')} />
-                <div className="field__meta">
-                  <p className="field__error" id="f-comment-error">{showError('comment')}</p>
-                  <span className="field__count">{values.comment.length} / 500</span>
-                </div>
-              </div>
-
-              {alert && <p className="form__alert" role="alert">{alert}</p>}
-
-              <button type="submit" className={cx('btn btn--accent btn--lg btn--block form__submit', loading && 'is-loading')} disabled={loading} aria-busy={loading}>
-                <span className="btn__label">{loading ? 'Yuborilmoqda...' : 'Arizani yuborish'}</span>
-                {loading ? <span className="btn__spinner" aria-hidden="true" /> : <Icon name="arrowRight" />}
-              </button>
-              <p className="form__note" id="formNote">Tugmani bosish orqali shaxsiy ma'lumotlaringizni qayta ishlashga rozilik bildirasiz.</p>
-            </form>
-          )}
-        </Reveal>
+        {formCard}
       </div>
     </section>
   );

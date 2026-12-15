@@ -4,10 +4,12 @@ React 19 va Vite asosida qurilgan. Ranglar: oq va ko'k. Har bir bo'lim alohida s
 
 | Sahifa | Manzil |
 | --- | --- |
-| Bosh sahifa (slayder, afzalliklar, mashhur kurslar, yangiliklar) | `#/home` |
+| Bosh sahifa (slayder, afzalliklar, kurslar, yangiliklar, FAQ, forma va xarita) | `#/home` |
+| Markaz haqida · Savol-javob | `#/about` · `#/faq` |
+| Kurslar yo'nalish bo'yicha | `#/courses/tillar` · `it` · `aniq` · `abituriyent` |
 | Kurslar · Narxlar · Ustozlar · Natijalar | `#/courses` · `#/pricing` · `#/teachers` · `#/results` |
 | Galereya · Yangiliklar | `#/gallery` · `#/news` |
-| Aloqa (xarita, FAQ, Telegram) · Ro'yxatdan o'tish | `#/contact` · `#/register` |
+| Aloqa (xarita, Telegram) · Ro'yxatdan o'tish | `#/contact` · `#/register` |
 
 Sahifalar ro'yxati va banner matnlari — `src/App.jsx` dagi `PAGES` ichida.
 Oldingi bordo dizayn `bordo-dizayn` branch'ida saqlangan.

@@ -536,10 +536,10 @@ export const HERO_SLIDES = [
 
 /* ---------- 14. Bosh ekrandagi tezkor havolalar ---------- */
 export const QUICK_LINKS = [
-  { icon: "book",     label: "Kurslar",   href: "#/courses" },
-  { icon: "users",    label: "Ustozlar",  href: "#/teachers" },
-  { icon: "award",    label: "Natijalar", href: "#/results" },
-  { icon: "phone",    label: "Bog'lanish", href: "#/contact" }
+  { icon: "graduation", label: "Kurslar",           href: "#/courses" },
+  { icon: "users",      label: "Ustozlar",          href: "#/teachers" },
+  { icon: "edit",       label: "Ro'yxatdan o'tish", href: "#/register" },
+  { icon: "school",     label: "Markaz haqida",     href: "#/about" }
 ];
 
 /* ---------- 15. Yangiliklar ----------
@@ -659,3 +659,19 @@ export const FAQ = [
     a: "Naqd pul, plastik karta, Click yoki Payme orqali. Butun kurs uchun bir martada to'lasangiz, oylik narxdan chegirma beriladi."
   }
 ];
+
+/* ---------- 17. "Markaz haqida" sahifasi ---------- */
+export const ABOUT = {
+  title: "Interaktiv ta'lim — aniq natija",
+  paragraphs: [
+    "Interactive Education tillar, IT va aniq fanlar bo'yicha kurslar o'tadigan zamonaviy o'quv markazi. Darslar kichik guruhlarda, amaliy mashg'ulotlar asosida olib boriladi.",
+    "Har bir o'quvchi darajasini aniqlash testidan o'tadi va shaxsiy o'quv rejasini oladi. Ota-onalar farzandining natijalaridan muntazam xabardor bo'lib boradi."
+  ],
+  image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80",
+  alt: "O'quvchilar noutbuk atrofida birga shug'ullanmoqda",
+  values: [
+    { icon: "award",      title: "Missiyamiz",         text: "Har bir o'quvchiga sifatli bilim va mustaqil fikrlash ko'nikmasini berish." },
+    { icon: "eye",        title: "Kelajak qarashimiz", text: "Zamonaviy kasblar va nufuzli universitetlarga yo'l ochadigan markaz bo'lish." },
+    { icon: "users",      title: "Qadriyatlarimiz",    text: "Hurmat, mas'uliyat, halollik va har bir o'quvchiga individual yondashuv." }
+  ]
+};

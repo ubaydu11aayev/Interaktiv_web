@@ -38,7 +38,7 @@ export default function Courses({ onOpenCourse, initialFilter = '' }) {
   const visible = COURSES.filter((c) => filter === 'all' || c.category === filter);
 
   return (
-    <section className="section section--panel" id="courses" data-nav="courses" aria-labelledby="coursesTitle">
+    <section className="section section--panel" id="courses" aria-labelledby="coursesTitle">
       <div className="container">
         <SectionHead
           id="coursesTitle"

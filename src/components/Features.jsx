@@ -5,7 +5,7 @@ import { formatNumber } from '../utils';
 import { Reveal, SectionHead } from './common';
 import { IconSlot } from './Icon';
 
-const WHY_IMAGE = 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1000&q=80';
+const WHY_IMAGE = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80';
 
 function Stat({ value, suffix, label, to }) {
   const [ref, inView] = useInViewOnce({ threshold: 0.5 });
@@ -18,10 +18,19 @@ function Stat({ value, suffix, label, to }) {
   );
 }
 
+/** Markaz raqamlari: bosh sahifa va "Maktab profili" uchun umumiy */
+export function Stats() {
+  return (
+    <ul className="stats" aria-label={t("Markaz ko'rsatkichlari")}>
+      {STATS.map((s) => <Stat key={s.label} {...s} />)}
+    </ul>
+  );
+}
+
 /** "Nega bizni tanlash kerak" — afzalliklar ro'yxati, rasm va statistika */
 export default function Features() {
   return (
-    <section className="section section--panel" id="why" data-nav="home" aria-labelledby="whyTitle">
+    <section className="section section--panel" id="why" aria-labelledby="whyTitle">
       <div className="container">
         <SectionHead
           id="whyTitle"
@@ -42,13 +51,11 @@ export default function Features() {
             ))}
           </ul>
           <Reveal className="why__media">
-            <img src={WHY_IMAGE} alt={t("O'quvchilar sinfda ustoz bilan dars qilmoqda")} loading="lazy" width="1000" height="667" />
+            <img src={WHY_IMAGE} alt={t('Kutubxonada noutbuk atrofida birga ishlayotgan yoshlar')} loading="lazy" width="1000" height="667" />
           </Reveal>
         </div>
 
-        <ul className="stats" aria-label={t("Markaz ko'rsatkichlari")}>
-          {STATS.map((s) => <Stat key={s.label} {...s} />)}
-        </ul>
+        <Stats />
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import { RESULTS, TESTIMONIALS } from '../content';
 import { t } from '../i18n';
 import { useSwipe } from '../hooks';
 import { cx, prefersReducedMotion } from '../utils';
-import { Reveal, Rich, SectionHead } from './common';
+import { Reveal } from './common';
 import { Icon, IconSlot } from './Icon';
 
 const AUTOPLAY_MS = 5500;
@@ -17,7 +17,7 @@ function Stars({ rating }) {
 }
 
 /** Fikrlar slayderi: avtomatik aylanadi, nuqtalar, strelkalar va swipe bilan */
-function Testimonials({ onOpenCourse }) {
+export function Testimonials({ onOpenCourse }) {
   const total = TESTIMONIALS.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -89,27 +89,18 @@ function Testimonials({ onOpenCourse }) {
   );
 }
 
-export default function Results({ onOpenCourse }) {
+/** Natija kartalari. show: "admission" | "graduates" — faqat shu sahifaga tegishlilari; berilmasa — hammasi */
+export function ResultCards({ show, onOpenCourse }) {
   return (
-    <section className="section section--panel" id="results" data-nav="results" aria-labelledby="resultsTitle">
-      <div className="container">
-        <SectionHead
-          id="resultsTitle"
-          title={<Rich text={t("O'quvchilarimiz *natijalari*")} />}
-          subtitle={t("Raqamlar o'zi gapiradi: har yili yuzlab o'quvchilarimiz o'z maqsadiga erishadi.")}
-        />
-        <div className="results-grid">
-          {RESULTS.map((r, i) => (
-            <Reveal as="article" key={r.name} className="result-card" delay={(i % 4) * 0.08}>
-              <img className="result-card__img" src={r.image} alt={r.name} loading="lazy" width="84" height="84" />
-              <span className="result-card__score">{r.result}</span>
-              <h3 className="result-card__name"><button type="button" className="card-link" aria-haspopup="dialog" onClick={() => onOpenCourse(r.courseId)}>{r.name}</button></h3>
-              <p className="result-card__detail">{r.detail}</p>
-            </Reveal>
-          ))}
-        </div>
-        <Testimonials onOpenCourse={onOpenCourse} />
-      </div>
-    </section>
+    <div className="results-grid">
+      {RESULTS.filter((r) => !show || r.pages?.includes(show)).map((r, i) => (
+        <Reveal as="article" key={r.name} className="result-card" delay={(i % 4) * 0.08}>
+          <img className="result-card__img" src={r.image} alt={r.name} loading="lazy" width="84" height="84" />
+          <span className="result-card__score">{r.result}</span>
+          <h3 className="result-card__name"><button type="button" className="card-link" aria-haspopup="dialog" onClick={() => onOpenCourse(r.courseId)}>{r.name}</button></h3>
+          <p className="result-card__detail">{r.detail}</p>
+        </Reveal>
+      ))}
+    </div>
   );
 }

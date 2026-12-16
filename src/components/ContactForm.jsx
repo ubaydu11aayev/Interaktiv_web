@@ -19,8 +19,8 @@ function validate(v) {
   };
 }
 
-/** Bosh sahifa: xabar formasi va xarita yonma-yon */
-export default function ContactForm() {
+/** Xabar formasi. title berilsa (Contact us sahifasi) — karta sarlavhasi va maydonlar ikonkasi ham chiqadi */
+export function MessageForm({ title, text }) {
   const [values, setValues] = useState(EMPTY);
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState({ type: 'idle', text: '' }); // idle | loading | ok | error
@@ -57,12 +57,12 @@ export default function ContactForm() {
     }
   };
 
-  const field = (name, label, props) => {
+  const field = (name, icon, label, props) => {
     const Tag = props.rows ? 'textarea' : 'input';
     const error = tried && errors[name];
     return (
       <div className={cx('field', error && 'is-invalid')}>
-        <label className="field__label" htmlFor={`c-${name}`}>{label}</label>
+        <label className="field__label" htmlFor={`c-${name}`}>{title && <Icon name={icon} />}{label}</label>
         <Tag className="field__input" id={`c-${name}`} name={name} value={values[name]} onChange={set(name)}
              aria-invalid={Boolean(error)} aria-describedby={error ? `c-${name}-error` : undefined} {...props} />
         {error && <p className="field__error" id={`c-${name}-error`}>{error}</p>}
@@ -72,26 +72,39 @@ export default function ContactForm() {
   const loading = status.type === 'loading';
 
   return (
+    <Reveal className="contact-card">
+      {title && (
+        <div className="contact-card__head">
+          <h2 className="contact__title">{title}</h2>
+          <p>{text}</p>
+        </div>
+      )}
+      <form noValidate onSubmit={onSubmit} ref={formRef}>
+        {field('name', 'user', t('Ism familiya'), { type: 'text', autoComplete: 'name', maxLength: 60, placeholder: t('Ism va familiyangiz') })}
+        {field('email', 'mail', t('Email manzil'), { type: 'email', autoComplete: 'email', maxLength: 100, placeholder: 'email@example.com' })}
+        {field('phone', 'phone', t('Telefon raqam'), { type: 'tel', autoComplete: 'tel', placeholder: '+998 (90) 123-45-67', onChange: onPhone })}
+        {field('message', 'chat', t('Xabar'), { rows: 4, maxLength: MAX, placeholder: t('Xabar matni...') })}
+        <p className="contact-card__count">{values.message.length}/{MAX}</p>
+        <div className="hp-field" aria-hidden="true">
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
+        </div>
+        {status.text && <p className={status.type === 'ok' ? 'form__ok' : 'form__alert'} role="status">{status.text}</p>}
+        <button type="submit" className="btn btn--primary btn--block" disabled={loading}>
+          <Icon name="telegram" /> {loading ? t('Yuborilmoqda...') : t('Xabar yuborish')}
+        </button>
+      </form>
+    </Reveal>
+  );
+}
+
+/** Bosh sahifa: xabar formasi va xarita yonma-yon */
+export default function ContactForm() {
+  return (
     <section className="section section--panel" id="message" aria-labelledby="messageTitle">
       <div className="container">
         <SectionHead id="messageTitle" title={t("Biz bilan bog'lanish")} subtitle={t("Savolingiz bo'lsa, yozib qoldiring — javob beramiz")} />
         <div className="form-map">
-          <Reveal className="contact-card">
-            <form noValidate onSubmit={onSubmit} ref={formRef}>
-              {field('name', t('Ism familiya'), { type: 'text', autoComplete: 'name', maxLength: 60, placeholder: t('Ism va familiyangiz') })}
-              {field('email', t('Email manzil'), { type: 'email', autoComplete: 'email', maxLength: 100, placeholder: 'email@example.com' })}
-              {field('phone', t('Telefon raqam'), { type: 'tel', autoComplete: 'tel', placeholder: '+998 (90) 123-45-67', onChange: onPhone })}
-              {field('message', t('Xabar'), { rows: 4, maxLength: MAX, placeholder: t('Xabar matni...') })}
-              <p className="contact-card__count">{values.message.length}/{MAX}</p>
-              <div className="hp-field" aria-hidden="true">
-                <input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
-              </div>
-              {status.text && <p className={status.type === 'ok' ? 'form__ok' : 'form__alert'} role="status">{status.text}</p>}
-              <button type="submit" className="btn btn--primary btn--block" disabled={loading}>
-                <Icon name="telegram" /> {loading ? t('Yuborilmoqda...') : t('Xabar yuborish')}
-              </button>
-            </form>
-          </Reveal>
+          <MessageForm />
           <MapCard />
         </div>
       </div>

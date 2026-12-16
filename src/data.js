@@ -25,9 +25,9 @@ export const SITE = {
   telegramChannel: "interactive_edu",    // t.me/<kanal> — rasmiy kanal
   socials: {
     telegram: "https://t.me/interactive_edu",
-    instagram: "https://instagram.com/interactive_edu",
     youtube: "https://youtube.com/@interactive_edu",
-    facebook: "https://facebook.com/interactive_edu"
+    facebook: "https://facebook.com/interactive_edu",
+    instagram: "https://instagram.com/interactive_edu"
   }
 };
 
@@ -67,7 +67,7 @@ export const COURSES = [
     title: "Ingliz tili (IELTS)",
     category: "tillar",
     image: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80",
-    alt: "Ingliz tili darsligi va daftar stol ustida",
+    alt: "«Love to learn» deb yozilgan qalam shaklidagi belgi",
     description: "IELTS imtihoniga 4 ko'nikma bo'yicha tizimli tayyorgarlik: Listening, Reading, Writing, Speaking.",
     level: "O'rta",
     duration: "6 oy",
@@ -153,7 +153,7 @@ export const COURSES = [
     title: "Python dasturlash",
     category: "it",
     image: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=800&q=80",
-    alt: "Ekranda Python dasturlash tilidagi kod",
+    alt: "Qo'lda ushlab turilgan «Python» yozuvli qog'oz",
     description: "Dasturlashga eng oson kirish yo'li: Python asoslari, Telegram botlar va backend (Django).",
     level: "Boshlang'ich",
     duration: "6 oy",
@@ -175,7 +175,7 @@ export const COURSES = [
     title: "Matematika",
     category: "aniq",
     image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80",
-    alt: "Doskada yozilgan matematik formulalar",
+    alt: "Qog'ozga yozilgan tenglamalar sistemasi",
     description: "Maktab dasturini mustahkamlash va olimpiadaga tayyorgarlik. Mantiqiy fikrlashni rivojlantiring.",
     level: "O'rta",
     duration: "9 oy",
@@ -196,7 +196,7 @@ export const COURSES = [
     title: "Fizika",
     category: "aniq",
     image: "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=800&q=80",
-    alt: "Fizika tajribasi uchun laboratoriya jihozlari",
+    alt: "Doskaga yozilgan E=mc² va boshqa formulalar",
     description: "Mexanikadan kvant fizikasigacha: nazariya, masala yechish va qiziqarli tajribalar.",
     level: "O'rta",
     duration: "9 oy",
@@ -217,7 +217,7 @@ export const COURSES = [
     title: "Kimyo",
     category: "aniq",
     image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
-    alt: "Laboratoriyada kimyoviy probirkalar",
+    alt: "Laboratoriya stolidagi kolba va stakanlar",
     description: "Umumiy, anorganik va organik kimyo. Laboratoriya mashg'ulotlari bilan chuqur o'rganish.",
     level: "Yuqori",
     duration: "9 oy",
@@ -238,7 +238,7 @@ export const COURSES = [
     title: "Abituriyentlar uchun tayyorlov",
     category: "abituriyent",
     image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
-    alt: "Imtihonga tayyorlanayotgan o'quvchi",
+    alt: "Daftarga yozayotgan o'quvchi qo'li",
     description: "Oliy o'quv yurtlariga kirish testlariga kompleks tayyorgarlik: blok fanlar va haftalik DTM testlari.",
     level: "Yuqori",
     duration: "10 oy",
@@ -406,15 +406,17 @@ export const TEACHERS = [
   }
 ];
 
-/* ---------- 8. O'quvchilar natijalari ---------- */
+/* ---------- 8. O'quvchilar natijalari ----------
+   Hammasi "O'quvchi yutuqlari" sahifasida chiqadi. pages — qo'shimcha sahifalar:
+   "admission" (Universitetga qabul), "graduates" (Bitiruvchilar) */
 export const RESULTS = [
   { name: "Aziza Rahmonova",  result: "IELTS 7.5",       detail: "Ingliz tili (IELTS) · 5 oyda", courseId: "ielts",   image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
-  { name: "Javohir Usmonov",  result: "Grant — TATU",    detail: "Abituriyentlar · 2026", courseId: "abituriyent",          image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80" },
-  { name: "Madina Qodirova",  result: "DTM 189 ball",    detail: "Abituriyentlar · 2026", courseId: "abituriyent",          image: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=400&q=80" },
-  { name: "Sherzod Karimov",  result: "Junior Developer", detail: "Frontend · EPAM'da ishlaydi", courseId: "frontend",   image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
-  { name: "Nilufar Saidova",  result: "TOPIK 5",         detail: "Koreys tili · Koreyada o'qiydi", courseId: "korean", image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80" },
+  { name: "Javohir Usmonov",  result: "Grant — TATU",    detail: "Abituriyentlar · 2026", courseId: "abituriyent", pages: ["admission", "graduates"], image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80" },
+  { name: "Madina Qodirova",  result: "DTM 189 ball",    detail: "Abituriyentlar · 2026", courseId: "abituriyent", pages: ["admission"], image: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=400&q=80" },
+  { name: "Sherzod Karimov",  result: "Junior Developer", detail: "Frontend · EPAM'da ishlaydi", courseId: "frontend", pages: ["graduates"], image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
+  { name: "Nilufar Saidova",  result: "TOPIK 5",         detail: "Koreys tili · Koreyada o'qiydi", courseId: "korean", pages: ["admission", "graduates"], image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80" },
   { name: "Doniyor Ergashev", result: "IELTS 8.0",       detail: "Ingliz tili (IELTS) · 7 oyda", courseId: "ielts",   image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80" },
-  { name: "Sevara Alimova",   result: "Grant — TDTU",    detail: "Abituriyentlar · 2025", courseId: "abituriyent",          image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
+  { name: "Sevara Alimova",   result: "Grant — TDTU",    detail: "Abituriyentlar · 2025", courseId: "abituriyent", pages: ["admission", "graduates"], image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
   { name: "Otabek Nurmatov",  result: "Olimpiada g'olibi", detail: "Matematika · viloyat bosqichi", courseId: "math", image: "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=400&q=80" }
 ];
 
@@ -482,7 +484,7 @@ export const GALLERY = [
   { type: "video", category: "tadbirlar",     size: "wide", title: "Markazimiz bilan tanishuv (video)",
     youtubeId: "jNQXAC9IVRw", // ← o'zingizning YouTube video ID ingizni yozing
     thumb: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=75",
-    alt: "Konferensiya zalidagi tadbir" },
+    alt: "Zalda o'tirgan tomoshabinlar" },
   { type: "image", category: "darslar",       size: "", title: "Guruh bilan loyiha ustida ishlash",
     thumb: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=75",
     full:  "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=85",
@@ -494,57 +496,61 @@ export const GALLERY = [
   { type: "image", category: "tadbirlar",     size: "tall", title: "Ochiq eshiklar kuni",
     thumb: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=600&q=75",
     full:  "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1600&q=85",
-    alt: "Sahnada taqdimot qilayotgan ma'ruzachi" },
+    alt: "Zal oldidagi mikrofon" },
   { type: "image", category: "darslar",       size: "", title: "Dasturlash darsi",
-    thumb: "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=75",
-    full:  "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1600&q=85",
-    alt: "Kompyuter oldida o'qiyotgan o'quvchi" },
+    thumb: "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=600&q=75",
+    full:  "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=1600&q=85",
+    alt: "Noutbuk oldida birga ishlayotgan to'rt yosh" },
   { type: "video", category: "bitiruvchilar", size: "", title: "Bitiruvchilar fikri (video)",
     youtubeId: "jNQXAC9IVRw", // ← o'zingizning YouTube video ID ingizni yozing
     thumb: "https://images.unsplash.com/photo-1627556704302-624286467c65?auto=format&fit=crop&w=600&q=75",
-    alt: "Diplom ushlab turgan bitiruvchi" },
+    alt: "Bitiruvchi qalpog'i" },
   { type: "image", category: "tadbirlar",     size: "wide", title: "Intellektual o'yin — Zakovat",
     thumb: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=75",
     full:  "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=85",
-    alt: "Tadbir zalida yig'ilgan ishtirokchilar" },
+    alt: "Tadbirga tayyorlangan katta zal" },
   { type: "image", category: "darslar",       size: "", title: "Kutubxona va mustaqil ta'lim zonasi",
     thumb: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=600&q=75",
     full:  "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1600&q=85",
-    alt: "Javonlarda terilgan kitoblar" },
+    alt: "Javondan kitob olayotgan qo'l" },
   { type: "image", category: "bitiruvchilar", size: "", title: "Sertifikat topshirish marosimi",
     thumb: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=75",
     full:  "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=85",
-    alt: "Universitet binosi oldidagi talabalar" }
+    alt: "Bitiruvchilar qalpoqlarini osmonga otmoqda" }
 ];
 
-/* ---------- 13. Bosh ekran slaydlari (avtomatik almashadi) ---------- */
+/* ---------- 13. Bosh ekran slaydlari (avtomatik almashadi) ----------
+   focus: rasmning doim ko'rinib turadigan joyi — chapdan % va tepadan % */
 export const HERO_SLIDES = [
   {
     title: "Kelajak uchun interaktiv ta'lim",
     text: "Tillar, IT va aniq fanlar bo'yicha natijaga yo'naltirilgan kurslar",
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1920&q=80",
-    alt: "Sinfxonada ustoz o'quvchilarga dars o'tmoqda"
+    image: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1920&q=80",
+    focus: "62% 0%",
+    alt: "Yorug' sinfxonada dars qilayotgan o'quvchilar"
   },
   {
     title: "Bugungi bilim — ertangi yutuq",
     text: "Kichik guruhlar va har bir o'quvchiga individual yondashuv",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80",
-    alt: "O'quvchilar noutbuk atrofida birga shug'ullanmoqda"
+    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80",
+    focus: "58% 70%",
+    alt: "Bitiruvchilar qalpoqlarini osmonga otmoqda"
   },
   {
     title: "Zamonaviy usullar, aniq natija",
     text: "Interaktiv darslar, mock imtihonlar va doimiy monitoring",
-    image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1920&q=80",
-    alt: "Talabalar katta auditoriyada imtihon yozmoqda"
+    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=80",
+    focus: "78% 25%",
+    alt: "Ikki o'quvchi noutbukda birga ishlamoqda"
   }
 ];
 
 /* ---------- 14. Bosh ekrandagi tezkor havolalar ---------- */
 export const QUICK_LINKS = [
-  { icon: "graduation", label: "Kurslar",           href: "#/courses" },
-  { icon: "users",      label: "Ustozlar",          href: "#/teachers" },
-  { icon: "edit",       label: "Ro'yxatdan o'tish", href: "#/register" },
-  { icon: "school",     label: "Markaz haqida",     href: "#/about" }
+  { icon: "capSolid",      label: "Kurslar",           href: "#/courses" },
+  { icon: "peopleSolid",   label: "O'qituvchilar",     href: "#/teachers" },
+  { icon: "editSolid",     label: "Ro'yxatdan o'tish", href: "#/register" },
+  { icon: "buildingSolid", label: "Markaz haqida",     href: "#/about" }
 ];
 
 /* ---------- 15. Yangiliklar ----------
@@ -561,7 +567,7 @@ export const NEWS = [
       "Madina kursda 6 oy shug'ullangan, har hafta mock imtihonlarda qatnashgan. Hozir u xorijiy universitetlarga hujjat topshirishga tayyorlanmoqda."
     ],
     image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
-    alt: "O'quvchi daftarga yozmoqda",
+    alt: "Daftarga yozayotgan o'quvchi qo'li",
     readTime: 2,
     likes: 184
   },
@@ -575,7 +581,7 @@ export const NEWS = [
       "Darslar har kuni 3 soatdan o'tadi. 20-dekabrgacha ro'yxatdan o'tganlarga 10% chegirma beriladi."
     ],
     image: "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80",
-    alt: "Stol ustida daftar va kitoblar",
+    alt: "Quloqchin taqqan yigit noutbukda shug'ullanmoqda",
     readTime: 2,
     likes: 142
   },
@@ -589,7 +595,7 @@ export const NEWS = [
       "Hakamlar loyihaning dizayni va foydalanish qulayligini yuqori baholadi. G'oliblar markazimizdan bepul keyingi bosqich kursini sovg'a sifatida oldi."
     ],
     image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
-    alt: "Jamoa noutbuklar atrofida ishlamoqda",
+    alt: "Ikki o'quvchi noutbukda birga ishlamoqda",
     readTime: 3,
     likes: 211
   },
@@ -603,7 +609,7 @@ export const NEWS = [
       "Mehmonlar sinflarni ko'rishi, ustozlar bilan suhbatlashishi va ingliz tili hamda matematikadan bepul daraja testini topshirishi mumkin."
     ],
     image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80",
-    alt: "Ustoz sinfda o'quvchilar bilan",
+    alt: "Sinfda qo'l ko'targan o'quvchilar va ustoz",
     readTime: 1,
     likes: 97
   },
@@ -617,7 +623,7 @@ export const NEWS = [
       "Natijalar va xatolar tahlili 24 soat ichida Telegram orqali yuboriladi. Qatnashish uchun oldindan ro'yxatdan o'ting."
     ],
     image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
-    alt: "O'quvchilar sinfda test yechmoqda",
+    alt: "Kitoblar ustidagi olma, rangli qalamlar va harfli kubiklar",
     readTime: 2,
     likes: 156
   },
@@ -631,7 +637,7 @@ export const NEWS = [
       "Filialda ingliz tili, matematika va IT kurslari bo'yicha guruhlar shakllantirilmoqda."
     ],
     image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
-    alt: "Yorug' va zamonaviy sinfxona",
+    alt: "O'quvchilar sinfda ustozni tinglamoqda",
     readTime: 1,
     likes: 123
   }
@@ -661,23 +667,7 @@ export const FAQ = [
   }
 ];
 
-/* ---------- 17. "Markaz haqida" sahifasi ---------- */
-export const ABOUT = {
-  title: "Interaktiv ta'lim — aniq natija",
-  paragraphs: [
-    "Interactive Education tillar, IT va aniq fanlar bo'yicha kurslar o'tadigan zamonaviy o'quv markazi. Darslar kichik guruhlarda, amaliy mashg'ulotlar asosida olib boriladi.",
-    "Har bir o'quvchi darajasini aniqlash testidan o'tadi va shaxsiy o'quv rejasini oladi. Ota-onalar farzandining natijalaridan muntazam xabardor bo'lib boradi."
-  ],
-  image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80",
-  alt: "O'quvchilar noutbuk atrofida birga shug'ullanmoqda",
-  values: [
-    { icon: "award",      to: "courses", title: "Missiyamiz",         text: "Har bir o'quvchiga sifatli bilim va mustaqil fikrlash ko'nikmasini berish." },
-    { icon: "eye",        to: "results", title: "Kelajak qarashimiz", text: "Zamonaviy kasblar va nufuzli universitetlarga yo'l ochadigan markaz bo'lish." },
-    { icon: "users",      to: "teachers", title: "Qadriyatlarimiz",    text: "Hurmat, mas'uliyat, halollik va har bir o'quvchiga individual yondashuv." }
-  ]
-};
-
-/* ---------- 18. Maxfiylik siyosati va foydalanish shartlari ----------
+/* ---------- 17. Maxfiylik siyosati va foydalanish shartlari ----------
    ESLATMA: bu — namuna matn. Saytni ishga tushirishdan oldin yurist bilan tekshirib oling. */
 export const LEGAL = {
   privacy: [

@@ -66,7 +66,7 @@ export default function News({ preview = false }) {
   };
 
   return (
-    <section className="section section--panel" id="news" data-nav="news" aria-labelledby="newsTitle">
+    <section className="section section--panel" id="news" aria-labelledby="newsTitle">
       <div className="container">
         <SectionHead
           id="newsTitle"

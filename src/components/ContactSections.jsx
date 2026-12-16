@@ -1,19 +1,21 @@
-/* Telegram bo'limi, Aloqa + xarita va Footer */
+/* Telegram bo'limi, Contact us sahifasi va Footer */
 import { COURSES, SITE } from '../content';
 import { t } from '../i18n';
-import { Reveal, Rich, SectionHead } from './common';
+import { CONTACT } from '../menu';
+import { Reveal } from './common';
+import { MessageForm } from './ContactForm';
 import { Icon, IconSlot, SocialLinks } from './Icon';
 import { Logo } from './Brand';
-import MapCard from './MapCard';
+import { MapFrame } from './MapCard';
 
-const FOOTER_LINKS = [['about', t('Markaz haqida')], ['courses', t('Kurslar')], ['pricing', t('Narxlar')], ['teachers', t('Ustozlar')], ['results', t('Natijalar')], ['news', t('Yangiliklar')]];
+const FOOTER_LINKS = [['about', t('Markaz haqida')], ['courses', t('Kurslar')], ['pricing', t('Narxlar')], ['teachers', t("O'qituvchilar")], ['news', t('Yangiliklar')], ['faq', t('Savol-javob')]];
 const YEAR = new Date().getFullYear();
 const TG_CHAT = `https://t.me/${SITE.telegramUser}`;
 const TG_CHANNEL = `https://t.me/${SITE.telegramChannel}`;
 
 export function TelegramSection() {
   return (
-    <section className="section" id="telegram" data-nav="contact" aria-labelledby="telegramTitle">
+    <section className="section" id="telegram" aria-labelledby="telegramTitle">
       <div className="container">
         <Reveal className="tg-card">
           <div className="tg-card__content">
@@ -54,30 +56,30 @@ const CONTACT_ITEMS = [
   { icon: 'clock', title: t('Ish vaqti'), lines: [SITE.workHours], note: SITE.workHoursNote }
 ];
 
+/** Contact us sahifasi: chapda xabar formasi, o'ngda xarita va aloqa ma'lumotlari */
 export function Contact() {
   return (
-    <section className="section section--panel" id="contact" data-nav="contact" aria-labelledby="contactTitle">
-      <div className="container">
-        <SectionHead
-          id="contactTitle"
-          title={<Rich text={t('Bizga *tashrif buyuring*')} />}
-          subtitle={t("Markazimizga keling — sinflarimizni ko'rsatamiz va barcha savollaringizga javob beramiz.")}
-        />
-        <div className="contact">
-          <Reveal as="ul" className="contact__list">
-            {CONTACT_ITEMS.map((item) => (
-              <li className="contact-item" key={item.title}>
-                <IconSlot name={item.icon} className="contact-item__icon" />
-                <div>
-                  <h3>{item.title}</h3>
-                  {item.lines.map((line, i) => <p key={i}>{line}</p>)}
-                  {item.note && <small>{item.note}</small>}
-                </div>
-              </li>
-            ))}
-          </Reveal>
-          <MapCard />
-        </div>
+    <section className="section section--panel" aria-label={CONTACT}>
+      <div className="container contact">
+        <MessageForm title={t('Xabar yuboring')} text={t("Formani to'ldiring, biz tez orada siz bilan bog'lanamiz.")} />
+        <Reveal className="contact-info">
+          <MapFrame />
+          <div className="contact-info__body">
+            <h2 className="contact__title">{t("Aloqa ma'lumotlari")}</h2>
+            <ul className="contact__list">
+              {CONTACT_ITEMS.map((item) => (
+                <li className="contact-item" key={item.title}>
+                  <IconSlot name={item.icon} className="contact-item__icon" />
+                  <div>
+                    <h3>{item.title}</h3>
+                    {item.lines.map((line, i) => <p key={i}>{line}</p>)}
+                    {item.note && <small>{item.note}</small>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -113,7 +115,7 @@ export function Footer({ onOpenCourse }) {
         </nav>
 
         <div className="footer__col">
-          <h3>{t('Aloqa')}</h3>
+          <h3>{CONTACT}</h3>
           <ul className="footer__contacts">
             <li><Icon name="mapPin" /><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">{SITE.address}</a></li>
             <li><Icon name="phone" /><a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a></li>

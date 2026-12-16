@@ -24,17 +24,23 @@ export function PageHeader({ title, text, icon, parent }) {
   );
 }
 
-/** Chaqiriq bloki */
-export function CtaBand() {
+/** Chaqiriq bloki. onClick berilsa, havola o'rniga shu amal bajariladi (arizani oldindan to'ldirish uchun) */
+export function CtaBand({
+  title = t('Bepul sinov darsiga yoziling'),
+  text = t("Darajangizni aniqlaymiz, mos guruhni tanlaymiz va birinchi darsni bepul o'tamiz."),
+  button = t("Ro'yxatdan o'tish"),
+  to = 'register',
+  onClick
+}) {
   return (
     <section className="section section--panel section--cta" aria-labelledby="ctaTitle">
       <div className="container cta-band">
         <div>
-          <h2 className="cta-band__title" id="ctaTitle">{t('Bepul sinov darsiga yoziling')}</h2>
-          <p className="cta-band__text">{t("Darajangizni aniqlaymiz, mos guruhni tanlaymiz va birinchi darsni bepul o'tamiz.")}</p>
+          <h2 className="cta-band__title" id="ctaTitle">{title}</h2>
+          <p className="cta-band__text">{text}</p>
         </div>
         <div className="cta-band__actions">
-          <a href="#/register" className="btn btn--accent btn--lg">{t("Ro'yxatdan o'tish")} <Icon name="arrowRight" /></a>
+          <a href={`#/${to}`} className="btn btn--accent btn--lg" onClick={onClick && ((e) => { e.preventDefault(); onClick(); })}>{button} <Icon name="arrowRight" /></a>
           <a href={`tel:${SITE.phoneRaw}`} className="btn btn--ghost-light btn--lg"><Icon name="phone" /> {SITE.phone}</a>
         </div>
       </div>

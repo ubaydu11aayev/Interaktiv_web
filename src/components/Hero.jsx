@@ -29,7 +29,7 @@ export default function Hero() {
     <section
       className="hero"
       id="home"
-      data-nav="home"
+     
       aria-roledescription={t('karusel')}
       aria-label={t('{name} haqida', { name: SITE.name })}
       onMouseEnter={() => setPaused(true)}
@@ -52,6 +52,7 @@ export default function Hero() {
               className="hero__img"
               src={s.image}
               alt={s.alt}
+              style={{ objectPosition: s.focus, transformOrigin: s.focus }}
               fetchPriority={i === 0 ? 'high' : 'low'}
               loading={i === 0 ? 'eager' : 'lazy'}
             />

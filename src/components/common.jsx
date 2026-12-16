@@ -34,12 +34,11 @@ export function Rich({ text, className = 'text-brand' }) {
   return text.split('*').map((part, i) => (i % 2 ? <span key={i} className={className}>{part}</span> : part));
 }
 
-/** Bo'lim sarlavhasi: kichik yorliq + sarlavha + tavsif */
-export function SectionHead({ eyebrow, title, subtitle, id }) {
+/** Bo'lim sarlavhasi va tavsifi */
+export function SectionHead({ title, subtitle, id }) {
   return (
     <Reveal className="section-head">
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2 className="section-title" id={id}>{title}</h2>
+      <h2 className="section-title" id={id}><Rich text={title} /></h2>
       {subtitle && <p className="section-subtitle">{subtitle}</p>}
     </Reveal>
   );

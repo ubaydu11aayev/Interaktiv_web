@@ -117,7 +117,7 @@ export function useDialog(isOpen, onClose, onKey) {
     return () => {
       clearTimeout(t);
       document.removeEventListener('keydown', onKeyDown);
-      if (!document.body.classList.contains('menu-open')) document.body.classList.remove('no-scroll');
+      document.body.classList.remove('no-scroll');
       returnTo?.focus?.({ preventScroll: true });
     };
   }, [isOpen]);

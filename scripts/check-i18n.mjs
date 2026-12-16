@@ -1,5 +1,5 @@
 /* Tarjimalarni tekshirish: npm run i18n
-   t("...") ichidagi va data.js dagi har bir matn ru.js va en.js da bormi — shuni ko'rsatadi. */
+   t("...") ichidagi, data.js va data-pages.js dagi har bir matn ru.js va en.js da bormi — shuni ko'rsatadi. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -9,7 +9,7 @@ const load = (f) => import(pathToFileURL(path.join(SRC, f)));
 const keys = new Set(['Du', 'Se', 'Chor', 'Pay', 'Ju', 'Sha', 'Yak']);
 
 // 1) Kod ichidagi t('...') chaqiruvlari
-const files = fs.readdirSync(SRC, { recursive: true }).filter((f) => /\.jsx?$/.test(f) && !/locales|i18n|data\.js/.test(f));
+const files = fs.readdirSync(SRC, { recursive: true }).filter((f) => /\.jsx?$/.test(f) && !/locales|i18n|data(-pages)?\.js/.test(f));
 for (const f of files) {
   const code = fs.readFileSync(path.join(SRC, f), 'utf8');
   for (const m of code.matchAll(/(?<![\w.])t\(\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g)) {
@@ -17,16 +17,16 @@ for (const f of files) {
   }
 }
 
-// 2) data.js dagi matnlar (texnik maydonlar hisobga olinmaydi)
-const SKIP = /^(id|icon|to|href|teacherId|courseId|category|image|thumb|full|videoSrc|type|size|date|youtubeId|telegramUser|telegramChannel|email|phone.*|map.*|socials|schedule|suffix)$/;
+// 2) data.js va data-pages.js dagi matnlar (texnik maydonlar hisobga olinmaydi)
+const SKIP = /^(id|ids|pages|stage|except|show|from|yearly|time|icon|to|href|teacherId|courseId|category|image|thumb|full|videoSrc|type|size|date|youtubeId|telegramUser|telegramChannel|email|phone.*|map.*|socials|schedule|suffix|focus)$/;
 const collect = (v, key) => {
   if (typeof v === 'string') { if (/\p{L}/u.test(v) && !SKIP.test(key)) keys.add(v.replace(/^\d+ (oy|daqiqa)$/, '{n} $1')); }
   else if (v && typeof v === 'object' && !SKIP.test(key)) for (const k in v) collect(v[k], Array.isArray(v) ? key : k);
 };
-collect({ ...(await load('data.js')) }, '');
+collect({ ...(await load('data.js')), ...(await load('data-pages.js')) }, '');
 
 // Barcha tillarda bir xil yoziladigan atamalar
-const SAME = /^(Interactive Education|IELTS [\d.]+|TOPIK \d|CELTA|PCAP|Meta Frontend Developer|Senior Developer|Backend Developer|Junior Developer)$/;
+const SAME = /^(Interactive Education|Contact us|Explorers|Juniors|Middles|Seniors|IELTS [\d.]+|TOPIK \d|CELTA|PCAP|Meta Frontend Developer|Senior Developer|Backend Developer|Junior Developer)$/;
 let bad = 0;
 for (const id of ['ru', 'en']) {
   const dict = (await load(`locales/${id}.js`)).default;

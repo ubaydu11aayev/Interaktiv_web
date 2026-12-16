@@ -1,46 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import { COURSE_CATEGORIES, SITE } from '../content';
-import { t } from '../i18n';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { SITE } from '../content';
+import { lang, LANGS, setLanguage, t } from '../i18n';
+import { NAV_LEFT, NAV_RIGHT, PORTAL } from '../menu';
 import { useScrollY } from '../hooks';
 import { cx } from '../utils';
-import { Icon, SocialLinks } from './Icon';
+import { Icon, IconSlot, SocialLinks } from './Icon';
 import { Logo } from './Brand';
-import LanguageSwitcher from './LanguageSwitcher';
+import Flag from './Flag';
 
-/* Desktopda menyu ikkiga bo'linadi: chap qism — logo — o'ng qism.
-   items — ochiluvchi ro'yxat; to — sahifa manzili (#/...) */
-const NAV_LEFT = [
-  { to: 'home', label: t('Bosh sahifa') },
-  { label: t('Biz haqimizda'), items: [
-    { to: 'about', label: t('Markaz haqida') },
-    { to: 'teachers', label: t('Ustozlar') }
-  ] },
-  { label: t('Qabul'), items: [
-    { to: 'register', label: t("Ro'yxatdan o'tish") },
-    { to: 'pricing', label: t('Narxlar') },
-    { to: 'faq', label: t('Savol-javob') }
-  ] },
-  { label: t("Ta'lim"), items: COURSE_CATEGORIES.map((c) => (
-    c.id === 'all' ? { to: 'courses', label: t('Barcha kurslar') } : { to: `courses/${c.id}`, label: c.label }
-  )) }
-];
-const NAV_RIGHT = [
-  { to: 'results', label: t('Natijalar') },
-  { label: t('Yangiliklar'), items: [
-    { to: 'news', label: t("So'nggi yangiliklar") },
-    { to: 'gallery', label: t('Fotogalereya') }
-  ] },
-  { to: 'contact', label: t('Aloqa') }
-];
+const DESKTOP = '(min-width: 1200px)'; // styles.css dagi header breakpointi bilan bir xil
+const LANG_MENU = 'lang';
 
-/** Eng yuqoridagi ingichka chiziq: telefon, email, ijtimoiy tarmoqlar (faqat desktop) */
+/** Eng yuqoridagi ingichka chiziq: telefon, email, qabul e'loni, ijtimoiy tarmoqlar */
 function TopBar() {
   return (
     <div className="topbar">
       <div className="container topbar__inner">
         <ul className="topbar__info">
-          <li><Icon name="phone" /><a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a></li>
-          <li><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a href={`tel:${SITE.phoneRaw}`}><Icon name="phoneSolid" /> <span>{SITE.phone}</span></a></li>
+          <li><a href={`mailto:${SITE.email}`}><Icon name="mailSolid" /> <span>{SITE.email}</span></a></li>
         </ul>
         <div className="topbar__right">
           <a className="topbar__pill" href="#/register">{t("2026–2027 o'quv yiliga qabul ochiq")}</a>
@@ -51,88 +29,81 @@ function TopBar() {
   );
 }
 
-const pageOf = (to) => to.split('/')[0];
-
-function NavList({ items, active, openMenu, onToggle, className }) {
+/** Bosilganda ochiladigan band: desktopda — pastga tushadigan ro'yxat, mobilda — akkordeon */
+function NavGroup({ id, label, title, open, onToggle, className, children }) {
   return (
-    <ul className={cx('nav__list', className)}>
-      {items.map((item) => {
-        if (!item.items) {
-          const current = active === item.to;
-          return (
-            <li key={item.label}>
-              <a className={cx('nav__link', current && 'is-active')} href={`#/${item.to}`} aria-current={current ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          );
-        }
-        const isOpen = openMenu === item.label;
-        return (
-          <li key={item.label} className={cx('nav__group', isOpen && 'is-open')}>
-            <button
-              type="button"
-              className={cx('nav__link', item.items.some((s) => pageOf(s.to) === active) && 'is-active')}
-              aria-expanded={isOpen}
-              onClick={() => onToggle(item.label)}
-            >
-              {item.label} <Icon name="chevronDown" />
-            </button>
-            <div className="nav__drop">
-              <ul>
-                {item.items.map((s) => <li key={s.to}><a href={`#/${s.to}`}>{s.label}</a></li>)}
-              </ul>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <li className={cx('nav__group', open && 'is-open', className)}>
+      <button type="button" className="nav__link" aria-expanded={open} aria-controls={`menu-${id}`} aria-label={title} onClick={() => onToggle(id)}>
+        <span className="nav__label">{label}</span> <Icon name="chevronBold" />
+      </button>
+      <ul className="nav__drop" id={`menu-${id}`} hidden={!open}>{children}</ul>
+    </li>
   );
 }
 
 export default function Header({ activeSection }) {
   const scrolled = useScrollY() > 20;
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState(null); // ochiq turgan ro'yxat nomi
+  const [menuOpen, setMenuOpen] = useState(false); // mobil menyu
+  const [openGroup, setOpenGroup] = useState(null); // ochiq turgan ro'yxat
   const navRef = useRef(null);
+  const closeRef = useRef(null);
   const burgerRef = useRef(null);
 
-  // Mobil menyu: scroll bloklash, Esc bilan yopish, desktopga o'tganda yopish
-  useEffect(() => {
-    document.body.classList.toggle('menu-open', menuOpen);
-    document.body.classList.toggle('no-scroll', menuOpen);
-    if (!menuOpen) return;
+  const closeAll = useCallback(() => { setMenuOpen(false); setOpenGroup(null); }, []);
+  const toggleGroup = (id) => setOpenGroup((g) => (g === id ? null : id));
 
-    navRef.current?.querySelector('.nav__link')?.focus();
-    const onKey = (e) => {
-      if (e.key === 'Escape') { setMenuOpen(false); burgerRef.current?.focus(); }
-    };
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const onMq = (e) => e.matches && setMenuOpen(false);
+  // Mobil menyu: orqadagi sahifa qo'zg'almaydi; Esc yoki keng ekranga o'tish menyuni yopadi
+  useEffect(() => {
+    if (!menuOpen) return;
+    const behind = document.querySelectorAll('#main, .footer, .topbar');
+    const burger = burgerRef.current;
+    document.body.classList.add('no-scroll');
+    behind.forEach((el) => { el.inert = true; });
+    closeRef.current?.focus();
+
+    const onKey = (e) => { if (e.key === 'Escape') closeAll(); };
+    const mq = window.matchMedia(DESKTOP);
+    const onMq = (e) => { if (e.matches) closeAll(); };
     document.addEventListener('keydown', onKey);
     mq.addEventListener('change', onMq);
     return () => {
+      document.body.classList.remove('no-scroll');
+      behind.forEach((el) => { el.inert = false; });
+      burger?.focus({ preventScroll: true });
       document.removeEventListener('keydown', onKey);
       mq.removeEventListener('change', onMq);
     };
-  }, [menuOpen]);
+  }, [menuOpen, closeAll]);
 
-  // Ochiluvchi ro'yxat: tashqariga bosilganda yoki Esc bilan yopiladi
+  // Desktopdagi ro'yxat: tashqariga bosilganda, fokus chiqib ketganda yoki Esc bilan yopiladi
   useEffect(() => {
-    if (!openMenu) return;
-    const onDown = (e) => { if (!e.target.closest('.nav__group')) setOpenMenu(null); };
-    const onKey = (e) => { if (e.key === 'Escape') setOpenMenu(null); };
-    document.addEventListener('pointerdown', onDown);
+    if (!openGroup || menuOpen) return;
+    const onOutside = (e) => { if (!e.target.closest?.('.nav__group.is-open')) setOpenGroup(null); };
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      navRef.current?.querySelector('[aria-expanded="true"]')?.focus();
+      setOpenGroup(null);
+    };
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
     document.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
       document.removeEventListener('keydown', onKey);
     };
-  }, [openMenu]);
-  const toggleMenu = (label) => setOpenMenu((m) => (m === label ? null : label));
+  }, [openGroup, menuOpen]);
 
-  // Havola bosilganda menyuni yopamiz (silliq scroll CSS'da: scroll-behavior)
-  const closeOnLink = (e) => { if (e.target.closest('a')) { setMenuOpen(false); setOpenMenu(null); } };
+  const link = ({ to, label }, className) => (
+    <a className={className} href={`#/${to}`} aria-current={activeSection === to ? 'page' : undefined}>{label}</a>
+  );
+  const renderItem = (item) => (item.items ? (
+    <NavGroup key={item.label} id={item.items[0].to} label={item.label} className={item.wide && 'nav__group--wide'} open={openGroup === item.items[0].to} onToggle={toggleGroup}>
+      {item.items.map((s) => <li key={s.to}>{link(s)}</li>)}
+    </NavGroup>
+  ) : <li key={item.to}>{link(item, 'nav__link')}</li>);
+
+  const language = LANGS.find((l) => l.id === lang).label;
 
   return (
     <>
@@ -141,31 +112,41 @@ export default function Header({ activeSection }) {
         <div className="container header__inner">
           <Logo className="header__logo" />
 
-          <nav className={cx('nav', menuOpen && 'is-open')} id="nav" aria-label={t('Asosiy menyu')} ref={navRef} onClick={closeOnLink}>
-            <NavList items={NAV_LEFT} active={activeSection} openMenu={openMenu} onToggle={toggleMenu} className="nav__list--left" />
-            <Logo stacked className="nav__logo" />
-            <NavList items={NAV_RIGHT} active={activeSection} openMenu={openMenu} onToggle={toggleMenu} className="nav__list--right" />
-            <a href="#/register" className="btn btn--accent btn--block nav__cta">{t("Ro'yxatdan o'tish")}</a>
+          {/* Havola bosilganda menyu yopiladi */}
+          <nav className={cx('nav', menuOpen && 'is-open')} id="nav" aria-label={t('Asosiy menyu')} ref={navRef} onClick={(e) => { if (e.target.closest('a')) closeAll(); }}>
+            <div className="nav__head">
+              <Logo />
+              <button type="button" className="nav__close" ref={closeRef} aria-label={t('Menyuni yopish')} onClick={closeAll}><IconSlot name="xBold" /></button>
+            </div>
+            <ul className="nav__list">
+              {NAV_LEFT.map(renderItem)}
+              <li className="nav__logo"><Logo stacked /></li>
+              {NAV_RIGHT.map(renderItem)}
+              <li className="nav__portal">{link(PORTAL)}</li>
+              <NavGroup
+                id={LANG_MENU}
+                className="nav__group--lang"
+                label={<><Flag id={lang} /> {language}</>}
+                title={`${t('Tilni tanlash')}: ${language}`}
+                open={openGroup === LANG_MENU}
+                onToggle={toggleGroup}
+              >
+                {LANGS.map((l) => (
+                  <li key={l.id}>
+                    <button type="button" lang={l.id} aria-current={l.id === lang ? 'true' : undefined} onClick={() => { closeAll(); setLanguage(l.id); }}>
+                      <Flag id={l.id} /> {l.label}
+                    </button>
+                  </li>
+                ))}
+              </NavGroup>
+            </ul>
           </nav>
 
-          <div className="header__actions">
-            <a href="#/register" className="btn btn--glass header__cta">{t("Ro'yxatdan o'tish")}</a>
-            <LanguageSwitcher />
-            <button
-              type="button"
-              ref={burgerRef}
-              className="burger"
-              aria-label={menuOpen ? t('Menyuni yopish') : t('Menyuni ochish')}
-              aria-expanded={menuOpen}
-              aria-controls="nav"
-              onClick={() => setMenuOpen((o) => !o)}
-            >
-              <span /><span /><span />
-            </button>
-          </div>
+          <button type="button" ref={burgerRef} className="burger" aria-label={t('Menyuni ochish')} aria-expanded={menuOpen} aria-controls="nav" onClick={() => setMenuOpen(true)}>
+            <span /><span /><span />
+          </button>
         </div>
       </header>
-      {menuOpen && <div className="nav-backdrop" onClick={() => setMenuOpen(false)} />}
     </>
   );
 }

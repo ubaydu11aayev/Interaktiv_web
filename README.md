@@ -1,19 +1,21 @@
 # Interactive Education — o'quv markazi sayti
 
-React 19 va Vite asosida qurilgan. Ranglar: oq va ko'k. 3 tilda: o'zbekcha, ruscha, inglizcha. Har bir bo'lim alohida sahifa:
+React 19 va Vite asosida qurilgan. Ranglar: oq va ko'k. 3 tilda: o'zbekcha, ruscha, inglizcha. Menyudagi har bir band alohida sahifa:
 
-| Sahifa | Manzil |
+| Menyu | Sahifalar (manzili: `#/` va nomi) |
 | --- | --- |
-| Bosh sahifa (slayder, afzalliklar, yangiliklar, FAQ, forma va xarita) | `#/home` |
-| Markaz haqida · Savol-javob | `#/about` · `#/faq` |
-| Kurslar yo'nalish bo'yicha | `#/courses/tillar` · `it` · `aniq` · `abituriyent` |
-| Kurslar · Narxlar · Ustozlar · Natijalar | `#/courses` · `#/pricing` · `#/teachers` · `#/results` |
-| Galereya · Yangiliklar | `#/gallery` · `#/news` |
-| Bitta yangilik · Bitta ustoz | `#/news/n1` · `#/teachers/t1` |
-| Maxfiylik siyosati · Foydalanish shartlari | `#/privacy` · `#/terms` |
-| Aloqa (xarita, Telegram) · Ro'yxatdan o'tish | `#/contact` · `#/register` |
+| Bosh sahifa | `home` — slayder, afzalliklar, yangiliklar, savol-javob, forma va xarita |
+| Biz haqimizda | `history` · `director` · `mission` · `about` · `leadership` · `teachers` · `rules` |
+| Qabul | `register` · `scholarship` |
+| Ta'lim | `courses` · `explorers` · `juniors` · `middles` · `seniors` · `counselling` |
+| Talabalar hayoti | `clubs` · `council` · `gallery` · `summer` |
+| Natijalar | `admission` · `results` · `graduates` |
+| Yangiliklar | `news` · `calendar` · `podcast` |
+| Contact us · Oila portali | `contact` · `family` |
+| Menyudan tashqari | `pricing` · `faq` · `privacy` · `terms` |
+| Bitta yangilik, ustoz yoki yo'nalish | `news/n1` · `teachers/t1` · `courses/it` |
 
-Sahifalar ro'yxati va banner matnlari — `src/App.jsx` dagi `PAGES` ichida.
+"Contact us" yozuvi barcha tillarda bir xil turadi (`src/menu.js` dagi `CONTACT`).
 Oldingi bordo dizayn `bordo-dizayn` branch'ida saqlangan.
 
 ## Ishga tushirish
@@ -33,9 +35,12 @@ npm run preview    # yig'ilgan saytni ko'rish
 index.html              — SEO va Open Graph
 public/                 — favicon (logotip belgisi)
 src/
+  menu.js               — menyu bandlari va ularning tartibi
+  pages.js              — sahifalar ro'yxati: banner ikonkasi va tavsifi
+  data.js               — asosiy kontent: kurslar, narxlar, ustozlar, natijalar, galereya, yangiliklar
+  data-pages.js         — ichki sahifalar matni: tarix, qoidalar, stipendiya, to'garaklar, kalendar...
+  content.js            — ikkala data faylining tanlangan tildagi ko'rinishi (tahrirlanmaydi)
   router.js             — sahifalar almashinuvi (hash: #/courses ...)
-  data.js               — BARCHA kontent: kurslar, narxlar, ustozlar, natijalar, galereya
-  content.js            — data.js ning tanlangan tildagi ko'rinishi (tahrirlanmaydi)
   i18n.js               — tillar mexanizmi: t("...") va til almashtirish
   locales/ru.js, en.js  — ruscha va inglizcha tarjimalar
   styles.css            — stillar (ranglar fayl boshidagi :root ichida)
@@ -51,7 +56,7 @@ src/
 
 Asosiy til — o'zbekcha. Tarjimalar `src/locales/ru.js` va `src/locales/en.js` da: chapda o'zbekcha matn, o'ngda tarjimasi.
 
-- `data.js` dagi matnni o'zgartirsangiz, ikkala tarjima faylida ham chap tomondagi matnni xuddi shunday yangilang. Aks holda u boshqa tillarda o'zbekcha chiqadi.
+- `data.js`, `data-pages.js`, `menu.js` yoki `pages.js` dagi matnni o'zgartirsangiz, ikkala tarjima faylida ham chap tomondagi matnni xuddi shunday yangilang. Aks holda u boshqa tillarda o'zbekcha chiqadi.
 - `npm run i18n` — tarjimasi yo'q matnlar ro'yxatini ko'rsatadi.
 - Muayyan tildagi havola: `https://sayt.uz/?lang=ru#/courses` yoki `?lang=en`.
 
@@ -75,10 +80,13 @@ Bu qiymatlar kiritilmaguncha forma **demo rejimda** ishlaydi: arizalar yuborilma
 
 ## Kontentni o'zgartirish
 
-Faqat `src/data.js` ni tahrirlang. Komponentlar ma'lumotni o'sha yerdan oladi:
+Matnlar ikkita faylda turadi. Komponentlar ma'lumotni o'sha yerdan oladi.
+
+**`src/data.js`:**
 
 | Nima | Qayerda |
 |---|---|
+| Bosh sahifadagi slaydlar va ular ostidagi tugmalar | `HERO_SLIDES`, `QUICK_LINKS` |
 | Markaz nomi, telefon, manzil, xarita, Telegram, ijtimoiy tarmoqlar | `SITE` |
 | Bosh ekrandagi raqamlar | `STATS` |
 | "Nega biz?" kartalari | `ADVANTAGES` |
@@ -86,6 +94,18 @@ Faqat `src/data.js` ni tahrirlang. Komponentlar ma'lumotni o'sha yerdan oladi:
 | Tariflar va to'liq kurs chegirmasi | `PRICING_PLANS`, `PRICING_DISCOUNT` |
 | Ustozlar / Natijalar / Fikrlar | `TEACHERS`, `RESULTS`, `TESTIMONIALS` |
 | Galereya (rasm va YouTube video) | `GALLERY`, `GALLERY_CATEGORIES` |
+| Yangiliklar · Savol-javob · Maxfiylik va shartlar | `NEWS` · `FAQ` · `LEGAL` |
+
+**`src/data-pages.js`:**
+
+| Nima | Qayerda |
+|---|---|
+| Menyudagi ichki sahifalar matni (tarix, direktor so'zi, qoidalar, stipendiya...) | `PAGE_SECTIONS` |
+| Ta'lim bosqichlari: Explorers, Juniors, Middles, Seniors | `STAGES` |
+| Tadbir kalendari | `EVENTS` |
+| Podkast sonlari | `PODCASTS` |
+
+Direktor va rahbariyatning ismi bilan rasmi ham shu yerda: `name` va `image` to'ldirilsa, sahifada o'zi chiqadi.
 
 Yangi kurs qo'shilsa, u kartalar ro'yxatida, filtrlarda, formadagi tanlov ro'yxatida va footer'da o'zi paydo bo'ladi.
 YouTube video uchun havoladagi `?v=` dan keyingi qismni `youtubeId` ga yozing.

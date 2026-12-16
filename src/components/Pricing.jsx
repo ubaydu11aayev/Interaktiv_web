@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PRICING_DISCOUNT, PRICING_PLANS } from '../content';
 import { t } from '../i18n';
 import { cx, formatNumber } from '../utils';
-import { Reveal, Rich, SectionHead } from './common';
+import { Reveal, SectionHead } from './common';
 import { Icon, IconSlot } from './Icon';
 
 function PlanPrice({ plan, billing }) {
@@ -72,11 +72,11 @@ export default function Pricing({ onChoosePlan }) {
   };
 
   return (
-    <section className="section section--panel" id="pricing" data-nav="pricing" aria-labelledby="pricingTitle">
+    <section className="section section--panel" id="pricing" aria-labelledby="pricingTitle">
       <div className="container">
         <SectionHead
           id="pricingTitle"
-          title={<Rich text={t("O'zingizga mos *tarifni* tanlang")} />}
+          title={t("O'zingizga mos *tarifni* tanlang")}
           subtitle={t("Yashirin to'lovlarsiz. To'liq kurs uchun bir martalik to'lovda — {n}% chegirma.", { n: PRICING_DISCOUNT })}
         />
 

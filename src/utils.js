@@ -39,11 +39,17 @@ export function formatPhone(d) {
 
 const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
 
+const LOCALE = lang === 'ru' ? 'ru-RU' : 'en-GB'; // o'zbekcha sanalar MONTHS dan olinadi
+
 /** "2026-12-05" → "5-dekabr, 2026" / "5 декабря 2026 г." / "5 December 2026" */
 export function formatDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
-  if (lang !== 'uz') {
-    return new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(y, m - 1, d));
-  }
-  return `${d}-${MONTHS[m - 1]}, ${y}`;
+  if (lang === 'uz') return `${d}-${MONTHS[m - 1]}, ${y}`;
+  return new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(y, m - 1, d));
+}
+
+/** Date → "Dekabr 2026" / "Декабрь 2026" / "December 2026" */
+export function formatMonth(date) {
+  const name = lang === 'uz' ? MONTHS[date.getMonth()] : new Intl.DateTimeFormat(LOCALE, { month: 'long' }).format(date);
+  return `${name[0].toUpperCase()}${name.slice(1)} ${date.getFullYear()}`;
 }

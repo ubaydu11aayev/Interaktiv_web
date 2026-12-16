@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { TEACHERS } from '../content';
 import { t } from '../i18n';
 import { prefersReducedMotion } from '../utils';
-import { Reveal, Rich, SectionHead } from './common';
+import { Reveal, SectionHead } from './common';
 import { Icon, IconSlot } from './Icon';
 
 function TeacherCard({ teacher, index }) {
@@ -53,11 +53,11 @@ export default function Teachers() {
   };
 
   return (
-    <section className="section section--panel" id="teachers" data-nav="teachers" aria-labelledby="teachersTitle">
+    <section className="section section--panel" id="teachers" aria-labelledby="teachersTitle">
       <div className="container">
         <SectionHead
           id="teachersTitle"
-          title={<Rich text={t('Bizning *ustozlar*')} />}
+          title={t('Bizning *ustozlar*')}
           subtitle={t("Xalqaro sertifikatlarga ega, o'z ishini sevadigan professional mutaxassislar.")}
         />
         <div className="teachers-slider">

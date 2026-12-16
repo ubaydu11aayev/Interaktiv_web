@@ -7,6 +7,8 @@ import { cx, formatPhone, phoneDigits, prefersReducedMotion, storage } from '../
 import { Reveal, Rich } from './common';
 import { Icon, IconSlot } from './Icon';
 
+/* Kurs hali tanlanmagan. Administratorga shu (o'zbekcha) matn boradi */
+const NEED_ADVICE = 'Hali tanlamagan, maslahat kerak';
 const INITIAL = { name: '', phone: '', age: '', course: '', time: '', comment: '', website: '' };
 
 // value — administratorga boradigan (o'zbekcha) matn, label — ekrandagisi
@@ -66,16 +68,16 @@ export default function RegisterForm({ prefill }) {
   const set = (name, value) => setValues((v) => ({ ...v, [name]: value }));
   const touch = (name) => setTouched((prev) => (prev[name] ? prev : { ...prev, [name]: true }));
 
-  // Kurs modali yoki tarif kartasidan kelgan ma'lumotlarni formaga qo'yish
+  // Kurs oynasi, tarif yoki sahifalardagi tugmalardan kelgan ma'lumotlarni formaga qo'yish
   useEffect(() => {
     if (!prefill) return;
     setStatus('idle');
     setValues((v) => ({
       ...v,
-      ...(prefill.courseId && { course: prefill.courseId }),
+      course: prefill.courseId || v.course || NEED_ADVICE,
       ...(prefill.comment && { comment: prefill.comment })
     }));
-    if (prefill.courseId) touch('course');
+    touch('course');
     const timer = setTimeout(() => fields.current.name?.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 700);
     return () => clearTimeout(timer);
   }, [prefill]);
@@ -213,6 +215,7 @@ export default function RegisterForm({ prefill }) {
             <div className="select-wrap">
               <select className="field__input" {...inputProps('course')} onChange={(e) => { set('course', e.target.value); touch('course'); }}>
                 <option value="">{t('Kursni tanlang')}</option>
+                <option value={NEED_ADVICE}>{t('Hali tanlamadim — maslahat kerak')}</option>
                 {COURSE_GROUPS.map((g) => (
                   <optgroup key={g.id} label={g.label}>
                     {g.courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}

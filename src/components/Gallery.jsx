@@ -3,7 +3,7 @@ import { GALLERY, GALLERY_CATEGORIES } from '../content';
 import { t } from '../i18n';
 import { useDialog, useSwipe } from '../hooks';
 import { cx } from '../utils';
-import { Filters, Reveal, Rich, SectionHead } from './common';
+import { Filters, Reveal, SectionHead } from './common';
 import { Icon, IconSlot } from './Icon';
 
 /** Rasm yoki videoni kattalashtirib ko'rsatuvchi oyna (strelkalar, Esc, swipe) */
@@ -74,11 +74,11 @@ export default function Gallery() {
   const visible = GALLERY.filter((g) => filter === 'all' || g.category === filter);
 
   return (
-    <section className="section section--panel" id="gallery" data-nav="gallery" aria-labelledby="galleryTitle">
+    <section className="section section--panel" id="gallery" aria-labelledby="galleryTitle">
       <div className="container">
         <SectionHead
           id="galleryTitle"
-          title={<Rich text={t('Video va *rasmlar*')} />}
+          title={t('Video va *rasmlar*')}
           subtitle={t('Darslarimiz, tadbirlarimiz va bitiruvchilarimiz hayotidan qiziqarli lahzalar.')}
         />
         <Filters categories={GALLERY_CATEGORIES} active={filter} onChange={setFilter} label={t('Galereyani saralash')} />

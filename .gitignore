@@ -22,3 +22,26 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# --- GitHub'ga yuborilmaydi: maxfiy va og'ir fayllar ---
+node_modules/
+dist/
+build/
+.next/
+.data/
+.venv/
+venv/
+__pycache__/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.keystore
+*.jks
+key.properties
+sessions.json
+Thumbs.db
